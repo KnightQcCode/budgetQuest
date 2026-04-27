@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  /* === Primary === */
+  --color-primary: #110073;
+  --color-primary-container: #2000b0;
+  --color-primary-soft: #3a25c4;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #9390ff;
+  --color-primary-fixed: #e2dfff;
+  --color-primary-fixed-dim: #c3c0ff;
+  --color-on-primary-fixed: #0f0069;
+  --color-on-primary-fixed-variant: #3323cc;
+  --color-inverse-primary: #c3c0ff;
+
+  /* === Secondary === */
+  --color-secondary: #831ada;
+  --color-secondary-container: #9e41f5;
+  --color-secondary-soft: #a855f7;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #fffbff;
+  --color-secondary-fixed: #f0dbff;
+  --color-secondary-fixed-dim: #ddb8ff;
+  --color-on-secondary-fixed: #2c0051;
+  --color-on-secondary-fixed-variant: #6800b4;
+
+  /* === Tertiary === */
+  --color-tertiary: #002416;
+  --color-tertiary-container: #003c27;
+  --color-tertiary-deep: #00b27b;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #00b27b;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-tertiary-fixed-dim: #4edea3;
+  --color-on-tertiary-fixed: #002113;
+  --color-on-tertiary-fixed-variant: #005236;
+
+  /* === Amber (budget alerts — new role in v2) === */
+  --color-amber: #f59e0b;
+  --color-amber-soft: #fef3c7;
+  --color-on-amber: #3a1d00;
+
+  /* === Error === */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* === Surfaces === */
+  --color-background: #f4f3ff;
+  --color-on-background: #111c2d;
+  --color-surface: #ffffff;
+  --color-on-surface: #111c2d;
+  --color-on-surface-variant: #46464d;
+  --color-surface-variant: #d8e3fb;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #cfdaf2;
+  --color-surface-tint: #4d44e3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f3ff;
+  --color-surface-container: #e7eeff;
+  --color-surface-container-high: #dee8ff;
+  --color-surface-container-highest: #d8e3fb;
+  --color-inverse-surface: #263143;
+  --color-inverse-on-surface: #ecf1ff;
+
+  /* === Outline === */
+  --color-outline: #77767e;
+  --color-outline-variant: #c7c5ce;
+
+  /* === Backward-compat aliases === */
+  --color-primary-400: #110073;
+  --color-primary-500: #110073;
+  --color-primary-600: #110073;
+  --color-primary-700: #2000b0;
+  --color-primary-800: #2000b0;
+  --color-primary-900: #0f0069;
+  --color-accent-400: #facc15;
+  --color-accent-500: #eab308;
+  --color-success-400: #4edea3;
+  --color-success-500: #00b27b;
+  --color-danger-400: #ba1a1a;
+  --color-danger-500: #ba1a1a;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+
+  /* === Typography — v2: Fraunces (display) + Inter (body) + JetBrains Mono (data) === */
+  --font-headline: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fraunces display refinement — optical size + tight tracking from design spec */
+.font-headline {
+  font-variation-settings: "opsz" 100;
+  letter-spacing: -0.025em;
+}
+
+/* Narrative italic — violet emphasis on quest/level titles */
+.font-narrative {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+/* Mono numerals — tabular figures for amounts, XP, percentages */
+.font-mono,
+.num-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Hide scrollbar but allow scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

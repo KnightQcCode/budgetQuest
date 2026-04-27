@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1500" />
+<title>BudgetQuest — Livraison 1 · Auth</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  /* AUTH-SPECIFIC */
+  .brand-lock {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .brand-logo {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--tertiary-fixed);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    font-style: italic;
+  }
+  .brand-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .brand-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--secondary);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .auth-title em {
+    color: var(--secondary);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .auth-sub {
+    font-size: 13px;
+    color: var(--ink-mute);
+    line-height: 1.45;
+    margin-bottom: 22px;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+  .field-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .field-input {
+    background: var(--surface);
+    border: 1.5px solid rgba(17, 0, 115, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .field-input.focused {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(17, 0, 115, 0.1);
+  }
+  .field-input .placeholder { color: var(--ink-mute); }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px;
+    border-radius: 14px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    box-shadow: 0 8px 20px -6px rgba(131, 26, 218, 0.4);
+  }
+  .btn-ghost {
+    background: var(--surface);
+    border: 1.5px solid rgba(17, 0, 115, 0.1);
+    color: var(--ink);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.14em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(17, 0, 115, 0.1);
+  }
+
+  .auth-footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    padding-top: 16px;
+  }
+  .auth-footer a { color: var(--secondary); font-weight: 600; }
+
+  /* SPLASH */
+  .splash {
+    background: radial-gradient(circle at 50% 30%, #1a0090 0%, #0a0030 100%);
+    height: 100%;
+    color: #fff;
+    padding: 50px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .splash-glyph {
+    width: 80px; height: 80px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--secondary), var(--tertiary-fixed));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 44px;
+    font-style: italic;
+    margin-top: 50px;
+    box-shadow: 0 16px 40px -8px rgba(131, 26, 218, 0.4);
+  }
+  .splash-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-top: 36px;
+    color: #fff;
+  }
+  .splash-title em {
+    color: var(--tertiary-fixed);
+    font-weight: 500;
+  }
+  .splash-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    margin-top: 14px;
+    max-width: 220px;
+  }
+  .splash-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .splash .btn-primary {
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    box-shadow: 0 12px 32px -8px rgba(111, 251, 190, 0.4);
+  }
+  .splash .btn-ghost {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .splash-legal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 14px;
+    line-height: 1.4;
+  }
+
+  /* verify screen */
+  .verify-icon {
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    background: var(--surface-container);
+    display: flex; align-items: center; justify-content: center;
+    margin: 40px auto 24px;
+    font-size: 32px;
+  }
+  .verify-email {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--surface-low);
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--primary);
+    text-align: center;
+    margin: 14px 0 24px;
+  }
+  .resend-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* forgot success */
+  .success-mark {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--tertiary-fixed);
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px auto 0;
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+
+<header class="doc-head">
+  <div>
+    <div class="doc-head-meta">
+      <span>LIVRAISON 01 / 06</span>
+      <span>PARCOURS AUTH</span>
+      <span>5 ÉCRANS</span>
+    </div>
+    <h1>Porte d'entrée<br/><em>BudgetQuest</em>.</h1>
+    <p class="lead" style="margin-top:24px;">
+      Le premier contact avec l'app. Splash affirmé pour poser la promesse, sign-up et log-in
+      fonctionnels avec Google OAuth, plus les flux de récupération. Fond sombre sur le splash
+      pour affirmer le côté « quête », retour au clair dès qu'on entre dans l'app.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">01 / Splash & comptes</span>
+      <h2>Accueil, inscription, connexion</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-3">
+
+    <!-- SPLASH -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status" style="color:#fff;">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="splash">
+            <div class="splash-glyph">B</div>
+            <div class="splash-title">Ton budget,<br/><em>ta quête.</em></div>
+            <div class="splash-sub">Apprends à gérer ton argent sans te prendre la tête. Niveau par niveau.</div>
+            <div class="splash-actions">
+              <div class="btn btn-primary">Commencer ma quête →</div>
+              <div class="btn btn-ghost">J'ai déjà un compte</div>
+              <div class="splash-legal">En continuant, tu acceptes les CGU<br/>et la politique de confidentialité.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">01 · SPLASH</span>
+        <h4>Premier contact</h4>
+        <p>Affirmation de la proposition de valeur en une phrase. Fond sombre pour poser le ton narratif.</p>
+      </div>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div class="brand-lock">
+                <div class="brand-logo">B</div>
+                <div>
+                  <div class="brand-name">BudgetQuest</div>
+                  <div class="brand-tag">ÉTAPE 1 · COMPTE</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:30px;">
+              <div class="auth-title">Crée ton <em>profil</em></div>
+              <div class="auth-sub">Gratuit. Ça prend 30 secondes.</div>
+
+              <div class="field">
+                <div class="field-label">Email</div>
+                <div class="field-input focused">alex@exemple.com</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Mot de passe</div>
+                <div class="field-input"><span>••••••••</span><span style="color:var(--ink-mute);font-size:11px;">Afficher</span></div>
+              </div>
+              <div class="field">
+                <div class="field-label">Prénom</div>
+                <div class="field-input"><span class="placeholder">Comment on t'appelle ?</span></div>
+              </div>
+
+              <div class="btn btn-primary" style="margin-top:18px;">Créer mon compte</div>
+
+              <div class="divider">OU</div>
+
+              <div class="btn btn-ghost">
+                <span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(from 45deg,#EA4335,#FBBC05,#34A853,#4285F4);display:inline-block;"></span>
+                Continuer avec Google
+              </div>
+            </div>
+            <div class="auth-footer">
+              Déjà un compte ? <a>Se connecter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">02 · SIGN UP</span>
+        <h4>Création de compte</h4>
+        <p>Email + password + prénom. OAuth Google en alternative. Prénom capturé tôt pour personnaliser ensuite.</p>
+      </div>
+    </div>
+
+    <!-- LOG IN -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div class="brand-lock">
+                <div class="brand-logo">B</div>
+                <div>
+                  <div class="brand-name">BudgetQuest</div>
+                  <div class="brand-tag">RETOUR</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:30px;">
+              <div class="auth-title">Content de<br/>te <em>revoir</em></div>
+              <div class="auth-sub">Ta quête reprend où tu l'avais laissée.</div>
+
+              <div class="field">
+                <div class="field-label">Email</div>
+                <div class="field-input">alex@exemple.com</div>
+              </div>
+              <div class="field">
+                <div class="field-label" style="display:flex;justify-content:space-between;">
+                  <span>Mot de passe</span>
+                  <a style="color:var(--secondary);text-transform:none;letter-spacing:0;font-weight:600;">Oublié ?</a>
+                </div>
+                <div class="field-input focused"><span>••••••••</span><span style="color:var(--ink-mute);font-size:11px;">Afficher</span></div>
+              </div>
+
+              <div class="btn btn-primary" style="margin-top:18px;">Reprendre ma quête</div>
+
+              <div class="divider">OU</div>
+
+              <div class="btn btn-ghost">
+                <span style="width:18px;height:18px;border-radius:50%;background:conic-gradient(from 45deg,#EA4335,#FBBC05,#34A853,#4285F4);display:inline-block;"></span>
+                Continuer avec Google
+              </div>
+            </div>
+            <div class="auth-footer">
+              Nouveau ici ? <a>Créer un compte</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">03 · LOG IN</span>
+        <h4>Connexion</h4>
+        <p>Copy qui renforce la narration « quête ». Lien forgot password discret mais visible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">02 / Récupération</span>
+      <h2>Vérif email & mot de passe oublié</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-3" style="grid-template-columns:repeat(2,auto);">
+
+    <!-- VERIFY EMAIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div class="brand-lock">
+                <div class="brand-logo">B</div>
+                <div>
+                  <div class="brand-name">BudgetQuest</div>
+                  <div class="brand-tag">ÉTAPE 2 · VÉRIF</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="verify-icon">✉️</div>
+
+            <div style="text-align:center;">
+              <div class="auth-title">Vérifie ton<br/><em>email</em></div>
+              <div class="auth-sub">On vient de t'envoyer un lien pour confirmer ton compte.</div>
+            </div>
+
+            <div class="verify-email">alex@exemple.com</div>
+
+            <div style="background:var(--surface-container);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:start;">
+              <span style="color:var(--secondary);font-size:16px;">💡</span>
+              <div style="font-size:12px;color:var(--ink-soft);line-height:1.4;">
+                <b style="color:var(--ink);">Pense à vérifier les spams.</b> Certains fournisseurs mettent du temps à livrer.
+              </div>
+            </div>
+
+            <div class="resend-timer">Renvoyer dans 00:47</div>
+
+            <div class="auth-footer">
+              Mauvaise adresse ? <a>Modifier</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">04 · VÉRIF EMAIL</span>
+        <h4>Écran d'attente</h4>
+        <p>Rappel de l'email envoyé, timer anti-spam sur le renvoi, conseil pour chercher dans les spams.</p>
+      </div>
+    </div>
+
+    <!-- FORGOT PWD -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;display:flex;align-items:center;gap:10px;">
+              <div style="width:32px;height:32px;border-radius:10px;background:var(--surface-container);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;">←</div>
+              <div class="brand-tag">RÉCUPÉRATION</div>
+            </div>
+
+            <div style="margin-top:36px;">
+              <div class="auth-title">Reset ton<br/><em>mot de passe</em></div>
+              <div class="auth-sub">Entre l'email de ton compte, on t'envoie un lien de réinitialisation.</div>
+
+              <div class="field">
+                <div class="field-label">Email</div>
+                <div class="field-input focused">alex@exemple.com</div>
+              </div>
+
+              <div class="btn btn-primary" style="margin-top:18px;">Envoyer le lien</div>
+            </div>
+
+            <div style="margin-top:24px;background:var(--tertiary-fixed);border-radius:14px;padding:16px;">
+              <div class="success-mark" style="margin:0 0 12px;width:36px;height:36px;font-size:18px;">✓</div>
+              <div style="font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--tertiary);letter-spacing:-0.01em;">Lien envoyé</div>
+              <div style="font-size:12px;color:var(--tertiary);margin-top:4px;line-height:1.4;">
+                Regarde ta boîte mail. Le lien expire dans 30 minutes.
+              </div>
+            </div>
+
+            <div class="auth-footer">
+              Retour à la <a>connexion</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">05 · MOT DE PASSE OUBLIÉ</span>
+        <h4>Reset password</h4>
+        <p>Formulaire + confirmation inline (pas d'écran séparé). Le bloc vert de succès remplace le formulaire après envoi.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</body>
+</html>

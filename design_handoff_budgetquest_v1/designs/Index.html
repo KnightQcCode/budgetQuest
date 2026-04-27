@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1400" />
+<title>BudgetQuest — Index complet des livraisons</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  body { background: var(--bg); padding: 60px 40px 80px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  /* Hero */
+  .hero-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 48px 56px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--tertiary-fixed);
+    opacity: 0.12;
+  }
+  .hero-card::before {
+    content: 'BQ';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 340px;
+    color: rgba(255, 255, 255, 0.05);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--tertiary-fixed);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta span:not(:last-child)::after {
+    content: '·';
+    margin-left: 20px;
+    opacity: 0.4;
+  }
+  .hero-card h1 {
+    color: #fff;
+    font-size: 72px;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-card h1 em {
+    color: var(--tertiary-fixed);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero-sub {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 17px;
+    max-width: 620px;
+    margin-top: 22px;
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 16px 18px;
+    backdrop-filter: blur(10px);
+  }
+  .stat .n {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 36px;
+    letter-spacing: -0.03em;
+    color: var(--tertiary-fixed);
+    line-height: 1;
+  }
+  .stat .l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* Section */
+  .section-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 60px 0 24px;
+  }
+  .section-tag .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--secondary);
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+  .section-tag h2 {
+    font-size: 32px;
+    letter-spacing: -0.025em;
+  }
+  .section-tag .line {
+    flex: 1;
+    height: 1px;
+    background: rgba(17,0,115,0.1);
+  }
+
+  /* Phase cards (foundation) */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .phase-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 22px;
+    border: 1px solid rgba(17,0,115,0.05);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .phase-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px -16px rgba(17,0,115,0.22);
+    border-color: var(--secondary);
+  }
+  .phase-card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.16em;
+    font-weight: 700;
+  }
+  .phase-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .phase-card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .phase-card .cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--secondary);
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  /* Deliverable cards (bigger) */
+  .deliverable-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .deliv-card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 28px;
+    border: 1px solid rgba(17,0,115,0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .deliv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px -20px rgba(17,0,115,0.25);
+    border-color: var(--secondary);
+  }
+  .deliv-num {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .deliv-num::after {
+    content: '';
+    position: absolute;
+    top: -10px; right: -10px;
+    width: 40px; height: 40px;
+    background: var(--tertiary-fixed);
+    opacity: 0.3;
+    border-radius: 50%;
+  }
+  .deliv-num .n {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+  .deliv-num .l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--tertiary-fixed);
+    letter-spacing: 0.18em;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .deliv-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .deliv-meta .tag {
+    background: var(--tertiary-fixed);
+    color: var(--tertiary);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+  }
+  .deliv-meta .tag.p2 { background: var(--surface-container); color: var(--secondary); }
+  .deliv-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: var(--primary);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .deliv-card h3 em {
+    color: var(--secondary);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .deliv-card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+  .screen-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .screen-list span {
+    background: var(--surface-low);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .deliv-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--secondary);
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Roadmap strip */
+  .roadmap {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 32px;
+    margin-top: 60px;
+    border: 1px solid rgba(17,0,115,0.05);
+  }
+  .roadmap h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .roadmap h3 em {
+    color: var(--secondary); font-style: italic; font-weight: 500;
+  }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .rm-col {
+    background: var(--surface-low);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .rm-col.done {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+  }
+  .rm-col.done .rm-status,
+  .rm-col.done h4,
+  .rm-col.done ul li { color: #fff; }
+  .rm-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .rm-col.done .rm-status { color: var(--tertiary-fixed); }
+  .rm-col h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    color: var(--primary);
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    margin: 6px 0 10px;
+  }
+  .rm-col ul {
+    margin: 0; padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rm-col li {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding-left: 12px;
+    position: relative;
+  }
+  .rm-col li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--secondary);
+    font-weight: 700;
+  }
+  .rm-col.done li::before { color: var(--tertiary-fixed); }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(17,0,115,0.08);
+  }
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero-card">
+    <div class="hero-meta">
+      <span>BudgetQuest</span>
+      <span>V1 — Juin 2026</span>
+      <span>6 livraisons · 24 écrans</span>
+    </div>
+    <h1>L'app complète,<br/>livrée <em>en 6 chapitres</em>.</h1>
+    <p class="hero-sub">
+      De l'audit des 5 écrans de référence à la V1 complète : un parcours de design
+      structuré en fondations (palette + typo + système) puis déclinaison en écrans
+      prêts à produire.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat"><div class="n">3</div><div class="l">Fondations</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Livraisons</div></div>
+      <div class="stat"><div class="n">24</div><div class="l">Écrans finalisés</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Cohérence DS</div></div>
+    </div>
+  </section>
+
+  <div class="section-tag">
+    <span class="kicker">◆ FONDATIONS</span>
+    <h2>Les 3 explorations système</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="phase-grid">
+    <a class="phase-card" href="Audit BudgetQuest.html">
+      <div class="num">F · 01</div>
+      <h3>Audit des écrans</h3>
+      <p>9 frictions identifiées sur les 5 écrans existants, 4 propositions de redesign avant/après, plan d'action priorisé.</p>
+      <div class="cta">OUVRIR L'AUDIT →</div>
+    </a>
+
+    <a class="phase-card" href="Palette v2 BudgetQuest.html">
+      <div class="num">F · 02</div>
+      <h3>Palette v2</h3>
+      <p>Rééquilibrage indigo / violet / menthe, ajout de l'ambre pour les alertes budget, tokens clarifiés pour les rôles.</p>
+      <div class="cta">OUVRIR LA PALETTE →</div>
+    </a>
+
+    <a class="phase-card" href="Typographie BudgetQuest.html">
+      <div class="num">F · 03</div>
+      <h3>Typographie éditoriale</h3>
+      <p>Pairing Fraunces (narratif) + Inter (UI) + JetBrains Mono (chiffres). Trois options explorées, A retenue.</p>
+      <div class="cta">OUVRIR LA TYPO →</div>
+    </a>
+  </div>
+
+  <div class="section-tag">
+    <span class="kicker">◈ LIVRAISONS P1 — MVP</span>
+    <h2>Le parcours essentiel</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="deliverable-grid">
+
+    <a class="deliv-card" href="Livraison 1 - Auth.html">
+      <div class="deliv-num"><div class="n">01</div><div class="l">AUTH</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag">P1 · MVP</span><span>5 écrans</span></div>
+        <h3>Arriver dans<br/><em>la quête</em></h3>
+        <p>Splash, bienvenue, sign-up, login, récupération. La première impression — indigo profond, promesse éditoriale claire, flow minimal.</p>
+        <div class="screen-list">
+          <span>Splash</span><span>Bienvenue</span><span>Sign-up</span><span>Login</span><span>Reset</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+    <a class="deliv-card" href="Livraison 2 - Onboarding.html">
+      <div class="deliv-num"><div class="n">02</div><div class="l">ONB.</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag">P1 · MVP</span><span>5 écrans</span></div>
+        <h3>Configurer<br/><em>son trésor</em></h3>
+        <p>Les 5 étapes d'onboarding : revenus, charges fixes, catégories, premier objectif, confirmation. Progression visible à chaque écran.</p>
+        <div class="screen-list">
+          <span>Étape 1–5</span><span>Charges</span><span>Catégories</span><span>Premier but</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+    <a class="deliv-card" href="Livraison 3 - Célébrations.html">
+      <div class="deliv-num"><div class="n">03</div><div class="l">CÉLÉB.</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag">P1 · MVP</span><span>3 écrans</span></div>
+        <h3>Les moments<br/>de <em>récompense</em></h3>
+        <p>Level-up, badge débloqué, confirmation de dépense avec XP. Les 3 instants-clés où BudgetQuest devient une app qu'on aime ouvrir.</p>
+        <div class="screen-list">
+          <span>Level up</span><span>Badge</span><span>XP gagné</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+    <a class="deliv-card" href="Livraison 4 - Profil & Transactions.html">
+      <div class="deliv-num"><div class="n">04</div><div class="l">PROFIL</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag">P1 · MVP</span><span>2 écrans</span></div>
+        <h3>Mon identité,<br/><em>mes traces</em></h3>
+        <p>Profil joueur avec stats, badges, rangs. Liste complète des transactions avec filtres, recherche, groupage chronologique.</p>
+        <div class="screen-list">
+          <span>Profil</span><span>Transactions</span><span>Filtres</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-tag">
+    <span class="kicker">◇ LIVRAISONS P2 — FINALISATION</span>
+    <h2>Les compléments V1</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="deliverable-grid">
+
+    <a class="deliv-card" href="Livraison 5 - Épargne & États vides.html">
+      <div class="deliv-num"><div class="n">05</div><div class="l">ÉPARGNE</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag p2">P2 · COMPL.</span><span>6 écrans</span></div>
+        <h3>Objectifs<br/>& <em>états vides</em></h3>
+        <p>Parcours d'épargne complet (liste, création, détail) + 3 empty states critiques : dashboard jour 1, stats jeunes, retour après absence.</p>
+        <div class="screen-list">
+          <span>Mes trésors</span><span>Nouveau but</span><span>Détail</span><span>+3 empty</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+    <a class="deliv-card" href="Livraison 6 - Compléments P2.html">
+      <div class="deliv-num"><div class="n">06</div><div class="l">P2</div></div>
+      <div>
+        <div class="deliv-meta"><span class="tag p2">P2 · COMPL.</span><span>6 écrans</span></div>
+        <h3>Derniers<br/><em>compléments</em></h3>
+        <p>Détails catégorie & transaction, paramètres complets, notifications, mini-leçon interactive (moteur éducatif), édition du budget.</p>
+        <div class="screen-list">
+          <span>Catégorie</span><span>Transaction</span><span>Settings</span><span>Notif</span><span>Leçon</span><span>Budget</span>
+        </div>
+        <div class="deliv-cta">OUVRIR LA LIVRAISON →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="roadmap">
+    <h3>Roadmap <em>au-delà de la V1</em></h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:4px;">Ce qui est livré, et les pistes à explorer ensuite.</p>
+
+    <div class="roadmap-grid">
+      <div class="rm-col done">
+        <div class="rm-status">✓ LIVRÉ</div>
+        <h4>Fondations</h4>
+        <ul>
+          <li>Audit & frictions</li>
+          <li>Palette v2 (oklch)</li>
+          <li>Système typo Fraunces</li>
+        </ul>
+      </div>
+      <div class="rm-col done">
+        <div class="rm-status">✓ LIVRÉ</div>
+        <h4>V1 complète</h4>
+        <ul>
+          <li>24 écrans finalisés</li>
+          <li>Auth + onboarding</li>
+          <li>Gamification noyau</li>
+        </ul>
+      </div>
+      <div class="rm-col">
+        <div class="rm-status">◆ PROCHAINES ÉTAPES</div>
+        <h4>V1.1 — Liaisons</h4>
+        <ul>
+          <li>Connexion bancaire</li>
+          <li>Catégorisation auto</li>
+          <li>Import CSV</li>
+        </ul>
+      </div>
+      <div class="rm-col">
+        <div class="rm-status">◇ EXPLORATIONS</div>
+        <h4>V2 — Social</h4>
+        <ul>
+          <li>Défis entre amis</li>
+          <li>Guildes & équipes</li>
+          <li>Coach IA premium</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>BudgetQuest · Design System Kinetic Atelier · Juin 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

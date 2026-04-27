@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1500" />
+<title>BudgetQuest — Livraison 2 · Onboarding</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  .progress-bar {
+    height: 4px;
+    background: rgba(17, 0, 115, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 14px 0 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 999px;
+  }
+  .step-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-top: 14px;
+  }
+  .ob-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+    margin-top: 8px;
+  }
+  .ob-title em {
+    color: var(--secondary);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .ob-sub {
+    font-size: 13px;
+    color: var(--ink-mute);
+    line-height: 1.45;
+    margin-top: 10px;
+  }
+
+  /* Step 2 — categories */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .cat-tile {
+    background: var(--surface);
+    border: 1.5px solid rgba(17, 0, 115, 0.08);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .cat-tile.selected {
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .cat-tile .emoji {
+    font-size: 22px;
+  }
+  .cat-tile .lbl {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .cat-tile.selected .lbl { color: #fff; }
+
+  /* Step 3 — allocations */
+  .alloc-item {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid rgba(17, 0, 115, 0.06);
+  }
+  .alloc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .alloc-row .lbl-strong {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .alloc-row .amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 14px;
+  }
+  .alloc-pct {
+    height: 6px;
+    background: rgba(17, 0, 115, 0.06);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .alloc-pct-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .alloc-pct-fill.need { background: var(--primary); }
+  .alloc-pct-fill.want { background: var(--secondary); }
+  .alloc-pct-fill.save { background: var(--tertiary-deep); }
+  .rule-chip {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .rule-chip.need { background: rgba(17, 0, 115, 0.1); color: var(--primary); }
+  .rule-chip.want { background: rgba(131, 26, 218, 0.12); color: var(--secondary); }
+  .rule-chip.save { background: rgba(0, 178, 123, 0.12); color: var(--good); }
+
+  /* Step 4 — goal */
+  .goal-illustration {
+    width: 100%;
+    aspect-ratio: 1.5;
+    background: linear-gradient(135deg, var(--primary-container) 0%, var(--secondary) 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin: 16px 0;
+    color: var(--tertiary-fixed);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 44px;
+  }
+  .goal-illustration::after {
+    content: '';
+    position: absolute;
+    inset: -40% -40% auto auto;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--tertiary-fixed);
+    opacity: 0.15;
+  }
+
+  .amount-display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 44px;
+    color: var(--primary);
+    text-align: center;
+    letter-spacing: -0.03em;
+    margin: 14px 0 4px;
+  }
+  .amount-display em {
+    color: var(--secondary);
+    font-size: 24px;
+  }
+  .pill-tabs {
+    display: flex;
+    background: var(--surface-container);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+    margin-top: 10px;
+  }
+  .pill-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border-radius: 9px;
+  }
+  .pill-tab.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Step 5 — welcome */
+  .welcome-screen {
+    background: radial-gradient(circle at 50% 40%, var(--primary-container) 0%, var(--primary) 80%);
+    color: #fff;
+    height: 100%;
+    padding: 60px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .welcome-xp {
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-top: 30px;
+  }
+  .welcome-big {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-top: 24px;
+    color: #fff;
+  }
+  .welcome-big em {
+    color: var(--tertiary-fixed);
+    font-weight: 500;
+  }
+  .welcome-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    margin-top: 14px;
+    max-width: 220px;
+  }
+  .first-quest-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 16px;
+    width: 100%;
+    margin-top: 30px;
+    text-align: left;
+  }
+  .fq-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--tertiary-fixed);
+  }
+  .fq-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin-top: 4px;
+    color: #fff;
+  }
+  .fq-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .fq-reward {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .fq-reward .xp { color: var(--tertiary-fixed); font-weight: 600; }
+  .welcome-cta {
+    margin-top: auto;
+    width: 100%;
+    padding: 14px;
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    box-shadow: 0 12px 32px -8px rgba(111, 251, 190, 0.4);
+  }
+
+  /* CTA bottom */
+  .bottom-cta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-primary-ob {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 13px;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    box-shadow: 0 8px 20px -6px rgba(131, 26, 218, 0.4);
+  }
+  .btn-skip {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    padding: 8px;
+  }
+  .tip {
+    background: var(--surface-container);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  .tip-chip {
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tip-txt {
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+
+<header class="doc-head">
+  <div>
+    <div class="doc-head-meta">
+      <span>LIVRAISON 02 / 06</span>
+      <span>ONBOARDING</span>
+      <span>ÉTAPES 2 → 5</span>
+    </div>
+    <h1>Finir<br/>l'<em>onboarding</em>.</h1>
+    <p class="lead" style="margin-top:24px;">
+      L'étape 1 (revenus) existait déjà. Voici les 4 étapes manquantes qui permettent d'arriver
+      sur le dashboard avec un budget configuré et une première quête active. Chaque étape
+      utilise le même pattern&nbsp;: barre de progression, titre Fraunces, sous-titre, contenu, CTA bas.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">Parcours complet · 4 étapes</span>
+      <h2>Choix catégories → 50/30/20 → objectif → welcome</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-4">
+
+    <!-- STEP 2 — Categories -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="color:var(--ink-mute);font-size:12px;">ÉTAPE 2 SUR 4</div>
+                <div style="color:var(--ink-mute);font-size:11px;font-family:'JetBrains Mono',monospace;">50%</div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:50%;"></div></div>
+              <div class="step-label">CATÉGORIES</div>
+              <div class="ob-title">Où va<br/>ton <em>argent</em> ?</div>
+              <div class="ob-sub">Coche les catégories qui te parlent. Tu pourras toujours en ajouter.</div>
+
+              <div class="cat-grid">
+                <div class="cat-tile selected"><span class="emoji">🏠</span><span class="lbl">Logement</span></div>
+                <div class="cat-tile selected"><span class="emoji">🍽</span><span class="lbl">Nourriture</span></div>
+                <div class="cat-tile selected"><span class="emoji">🚊</span><span class="lbl">Transport</span></div>
+                <div class="cat-tile selected"><span class="emoji">🎮</span><span class="lbl">Loisirs</span></div>
+                <div class="cat-tile"><span class="emoji">👕</span><span class="lbl">Shopping</span></div>
+                <div class="cat-tile"><span class="emoji">⚕️</span><span class="lbl">Santé</span></div>
+                <div class="cat-tile selected"><span class="emoji">📚</span><span class="lbl">Études</span></div>
+                <div class="cat-tile"><span class="emoji">📱</span><span class="lbl">Abos</span></div>
+                <div class="cat-tile"><span class="emoji">＋</span><span class="lbl">Autre</span></div>
+              </div>
+
+              <div class="tip">
+                <div class="tip-chip">💡</div>
+                <div class="tip-txt"><b style="color:var(--ink);">5 catégories</b> sélectionnées — c'est un bon départ.</div>
+              </div>
+            </div>
+            <div class="bottom-cta">
+              <div class="btn-primary-ob">Continuer →</div>
+              <div class="btn-skip">Configurer plus tard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">ÉTAPE 02 · CATÉGORIES</span>
+        <h4>Choix guidé, pas vide</h4>
+        <p>4 présélections par défaut (logement, nourriture, transport, loisirs). Compteur qui félicite dès 5 sélections.</p>
+      </div>
+    </div>
+
+    <!-- STEP 3 — Allocations -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="color:var(--ink-mute);font-size:12px;">ÉTAPE 3 SUR 4</div>
+                <div style="color:var(--ink-mute);font-size:11px;font-family:'JetBrains Mono',monospace;">75%</div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+              <div class="step-label">RÉPARTITION</div>
+              <div class="ob-title">La règle des<br/><em>50 / 30 / 20</em></div>
+              <div class="ob-sub">Voici notre suggestion. Ajuste les curseurs comme tu le sens.</div>
+
+              <div class="alloc-item">
+                <div class="alloc-row">
+                  <span class="lbl-strong"><span class="rule-chip need">50%</span> Besoins</span>
+                  <span class="amount">625€</span>
+                </div>
+                <div class="alloc-pct"><div class="alloc-pct-fill need" style="width:50%;"></div></div>
+                <div style="font-size:10px;color:var(--ink-mute);">Logement · Nourriture · Transport</div>
+              </div>
+              <div class="alloc-item">
+                <div class="alloc-row">
+                  <span class="lbl-strong"><span class="rule-chip want">30%</span> Envies</span>
+                  <span class="amount">375€</span>
+                </div>
+                <div class="alloc-pct"><div class="alloc-pct-fill want" style="width:30%;"></div></div>
+                <div style="font-size:10px;color:var(--ink-mute);">Loisirs · Shopping · Sorties</div>
+              </div>
+              <div class="alloc-item">
+                <div class="alloc-row">
+                  <span class="lbl-strong"><span class="rule-chip save">20%</span> Épargne</span>
+                  <span class="amount">250€</span>
+                </div>
+                <div class="alloc-pct"><div class="alloc-pct-fill save" style="width:20%;"></div></div>
+                <div style="font-size:10px;color:var(--ink-mute);">Objectifs · Fonds d'urgence</div>
+              </div>
+
+              <div class="tip">
+                <div class="tip-chip">✨</div>
+                <div class="tip-txt">Sur <b style="color:var(--ink);">1 250€</b> de revenus mensuels. Ajustable écran suivant.</div>
+              </div>
+            </div>
+            <div class="bottom-cta">
+              <div class="btn-primary-ob">J'adopte la règle →</div>
+              <div class="btn-skip">Personnaliser plus tard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">ÉTAPE 03 · RÉPARTITION</span>
+        <h4>50/30/20 appliqué</h4>
+        <p>Répartition suggérée sur la base des revenus. 3 blocs avec barres visuelles et montants calculés.</p>
+      </div>
+    </div>
+
+    <!-- STEP 4 — Savings goal -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="padding-top:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="color:var(--ink-mute);font-size:12px;">ÉTAPE 4 SUR 4</div>
+                <div style="color:var(--ink-mute);font-size:11px;font-family:'JetBrains Mono',monospace;">90%</div>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div>
+              <div class="step-label">PREMIER OBJECTIF</div>
+              <div class="ob-title">Ton premier<br/><em>trésor</em></div>
+              <div class="ob-sub">Donne-toi un cap. Ça rend l'épargne concrète.</div>
+
+              <div class="goal-illustration">✦</div>
+
+              <div style="font-family:'Inter';font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--ink-mute);text-transform:uppercase;">Montant cible</div>
+              <div class="amount-display">500<em>€</em></div>
+              <div style="text-align:center;font-size:12px;color:var(--ink-mute);">≈ 42€ / mois sur 12 mois</div>
+
+              <div class="pill-tabs">
+                <div class="pill-tab">3 mois</div>
+                <div class="pill-tab">6 mois</div>
+                <div class="pill-tab active">1 an</div>
+                <div class="pill-tab">Perso</div>
+              </div>
+            </div>
+            <div class="bottom-cta">
+              <div class="btn-primary-ob">Démarrer ma quête →</div>
+              <div class="btn-skip">Passer cette étape</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">ÉTAPE 04 · PREMIER OBJECTIF</span>
+        <h4>Trésor à atteindre</h4>
+        <p>Montant + durée. Calcul automatique de la mensualité nécessaire. Optionnel — user peut passer.</p>
+      </div>
+    </div>
+
+    <!-- STEP 5 — Welcome -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status" style="color:#fff;">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="welcome-screen">
+            <div class="welcome-xp">+ 50 XP · BONUS DE BIENVENUE</div>
+            <div class="welcome-big">Bienvenue,<br/><em>Alex</em></div>
+            <div class="welcome-sub">Ton budget est prêt. Tu es au niveau 1 — aventurier débutant.</div>
+
+            <div class="first-quest-card">
+              <div class="fq-tag">▸ PREMIÈRE QUÊTE</div>
+              <div class="fq-title">Ta première dépense</div>
+              <div class="fq-desc">Ajoute une dépense pour valider que tout fonctionne. C'est rapide.</div>
+              <div class="fq-reward">
+                <span style="color:rgba(255,255,255,0.7);">RÉCOMPENSE</span>
+                <span class="xp">+ 10 XP · Badge "Premier pas"</span>
+              </div>
+            </div>
+
+            <div class="welcome-cta">Entrer dans BudgetQuest →</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">ÉTAPE 05 · WELCOME</span>
+        <h4>Arrivée célébrée</h4>
+        <p>Bonus XP de bienvenue, prénom personnalisé, première quête déjà active. Fond sombre qui reprend le splash.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</body>
+</html>

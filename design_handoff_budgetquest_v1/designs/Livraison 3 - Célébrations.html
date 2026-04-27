@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1500" />
+<title>BudgetQuest — Livraison 3 · Célébrations</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  /* LEVEL UP */
+  .levelup-screen {
+    height: 100%;
+    background: radial-gradient(circle at 50% 35%, #4120d0 0%, #110073 60%, #08003a 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .levelup-screen::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(111, 251, 190, 0.25) 0%, transparent 60%);
+    z-index: 0;
+  }
+  .levelup-sparks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .spark {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--tertiary-fixed);
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+  .spark.s1 { top: 25%; left: 18%; }
+  .spark.s2 { top: 18%; right: 22%; width: 4px; height: 4px; }
+  .spark.s3 { top: 40%; left: 10%; width: 8px; height: 8px; }
+  .spark.s4 { top: 52%; right: 15%; }
+  .spark.s5 { top: 32%; right: 10%; width: 3px; height: 3px; background: #fff; }
+  .spark.s6 { top: 60%; left: 20%; width: 5px; height: 5px; background: #fff; opacity: 0.6; }
+
+  .level-num {
+    position: relative;
+    z-index: 1;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .level-up-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--tertiary-fixed);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .level-plate {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tertiary-fixed) 0%, var(--tertiary-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 24px 60px -10px rgba(111, 251, 190, 0.5);
+    position: relative;
+  }
+  .level-plate::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(111, 251, 190, 0.3);
+  }
+  .level-plate::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    border: 1px solid rgba(111, 251, 190, 0.15);
+  }
+  .level-plate .small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+  .level-plate .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 72px;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .level-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 32px;
+    margin-top: 28px;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    z-index: 1;
+    position: relative;
+  }
+  .level-title em {
+    font-style: italic;
+    color: var(--tertiary-fixed);
+    font-weight: 500;
+  }
+  .level-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 12px;
+    max-width: 220px;
+    line-height: 1.5;
+    z-index: 1;
+    position: relative;
+  }
+  .unlocks {
+    width: 100%;
+    margin-top: 22px;
+    z-index: 1;
+    position: relative;
+  }
+  .unlock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+  }
+  .unlock-row .uico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .unlock-row .utxt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-align: left;
+    flex: 1;
+  }
+  .unlock-row .utxt span {
+    display: block;
+    font-size: 10px;
+    color: var(--tertiary-fixed);
+    font-weight: 400;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .level-cta {
+    margin-top: auto;
+    width: 100%;
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    padding: 14px;
+    border-radius: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    z-index: 1;
+    position: relative;
+  }
+
+  /* BADGE */
+  .badge-screen {
+    height: 100%;
+    background: linear-gradient(180deg, #f4f3ff 0%, #e7eeff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .badge-close {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-size: 18px;
+    font-weight: 300;
+  }
+  .badge-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--secondary);
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+  .badge-medal {
+    width: 160px;
+    height: 160px;
+    margin-top: 22px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .badge-medal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(131, 26, 218, 0.15) 0%, transparent 65%);
+  }
+  .badge-medal-inner {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-container) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tertiary-fixed);
+    font-size: 56px;
+    position: relative;
+    box-shadow: 0 20px 40px -12px rgba(131, 26, 218, 0.5);
+  }
+  .badge-medal-inner::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 3px solid var(--tertiary-fixed);
+  }
+  .badge-ribbon {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+
+  .badge-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--primary);
+    letter-spacing: -0.025em;
+    margin-top: 34px;
+    text-align: center;
+  }
+  .badge-name em {
+    font-style: italic;
+    color: var(--secondary);
+    font-weight: 500;
+  }
+  .badge-desc {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-top: 10px;
+    max-width: 240px;
+  }
+  .badge-xp-pill {
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-top: 16px;
+  }
+  .progress-collection {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 24px;
+    width: 100%;
+    border: 1px solid rgba(17, 0, 115, 0.06);
+  }
+  .pc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .pc-row b { color: var(--ink); font-weight: 700; }
+  .pc-bar {
+    height: 6px;
+    background: rgba(17, 0, 115, 0.06);
+    border-radius: 999px;
+  }
+  .pc-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--tertiary-deep));
+    border-radius: 999px;
+    width: 70%;
+  }
+
+  .badge-actions {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+  .badge-actions .b {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+  }
+  .b.share {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1.5px solid rgba(17, 0, 115, 0.1);
+  }
+  .b.ok {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+  }
+
+  /* QUEST DONE */
+  .quest-screen {
+    height: 100%;
+    background: linear-gradient(180deg, #0d2e23 0%, #002416 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .quest-screen::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(111, 251, 190, 0.22) 0%, transparent 65%);
+  }
+  .quest-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--tertiary-fixed);
+    text-transform: uppercase;
+    margin-top: 14px;
+    z-index: 1;
+  }
+  .quest-check {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--tertiary-fixed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 54px;
+    font-weight: 700;
+    margin-top: 26px;
+    z-index: 1;
+    box-shadow: 0 20px 48px -10px rgba(111, 251, 190, 0.5);
+    position: relative;
+  }
+  .quest-check::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(111, 251, 190, 0.3);
+  }
+  .quest-title-big {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-top: 28px;
+    text-align: center;
+    line-height: 1.05;
+    z-index: 1;
+  }
+  .quest-title-big em {
+    color: var(--tertiary-fixed);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .quest-tagline {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.45;
+    max-width: 240px;
+    z-index: 1;
+  }
+
+  .quest-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+    width: 100%;
+    z-index: 1;
+  }
+  .qs-cell {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .qs-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--tertiary-fixed);
+    letter-spacing: -0.02em;
+  }
+  .qs-lbl {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .next-quest-card {
+    background: rgba(131, 26, 218, 0.18);
+    border: 1px solid rgba(131, 26, 218, 0.3);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 18px;
+    width: 100%;
+    z-index: 1;
+  }
+  .nq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .nq-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--secondary-soft);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .nq-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: #fff;
+    letter-spacing: -0.015em;
+  }
+  .nq-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .quest-cta {
+    margin-top: auto;
+    width: 100%;
+    background: var(--tertiary-fixed);
+    color: var(--primary);
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    z-index: 1;
+  }
+
+</style>
+</head>
+<body>
+<main class="doc">
+
+<header class="doc-head">
+  <div>
+    <div class="doc-head-meta">
+      <span>LIVRAISON 03 / 06</span>
+      <span>MOMENTS DE CÉLÉBRATION</span>
+      <span>CŒUR DU PRODUIT</span>
+    </div>
+    <h1>Les moments<br/><em>qui récompensent</em>.</h1>
+    <p class="lead" style="margin-top:24px;">
+      Trois écrans plein format qui déclenchent la fierté, le partage, et le retour quotidien.
+      Chacun utilise un fond dédié (violet, clair, vert forêt) et son propre tempo visuel.
+      Ce sont les moments qui décident si BudgetQuest est « une app de budget » ou « un jeu qu'on n'a pas envie de lâcher ».
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">3 moments · 3 atmosphères</span>
+      <h2>Level up, Badge, Quête terminée</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-3">
+
+    <!-- LEVEL UP -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status" style="color:#fff;">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="levelup-screen">
+            <div class="levelup-sparks">
+              <span class="spark s1"></span>
+              <span class="spark s2"></span>
+              <span class="spark s3"></span>
+              <span class="spark s4"></span>
+              <span class="spark s5"></span>
+              <span class="spark s6"></span>
+            </div>
+            <div class="level-num">
+              <div class="level-up-kicker">▲ LEVEL UP · + 150 XP</div>
+              <div class="level-plate">
+                <span class="small">NIVEAU</span>
+                <span class="num">15</span>
+              </div>
+            </div>
+            <div class="level-title">Maître de<br/><em>l'Épargne</em></div>
+            <div class="level-sub">Tu viens de passer un cap. Tes bonnes habitudes commencent à payer.</div>
+
+            <div class="unlocks">
+              <div class="unlock-row">
+                <div class="uico">✦</div>
+                <div class="utxt">Coffre mystère débloqué<span>À OUVRIR DEMAIN</span></div>
+              </div>
+              <div class="unlock-row">
+                <div class="uico">🎨</div>
+                <div class="utxt">Nouveau thème d'avatar<span>DISPONIBLE DANS PROFIL</span></div>
+              </div>
+            </div>
+
+            <div class="level-cta">Continuer ma quête →</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">MOMENT 01 · LEVEL UP</span>
+        <h4>Montée de niveau</h4>
+        <p>Plein écran violet profond, médaillon menthe qui « atterrit » (animation), sparks ambiants. Déblocages listés — toujours offrir 1 truc nouveau à essayer.</p>
+      </div>
+    </div>
+
+    <!-- BADGE UNLOCKED -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="badge-screen">
+            <div class="badge-close">×</div>
+            <div class="badge-kicker">◆ BADGE DÉBLOQUÉ</div>
+
+            <div class="badge-medal">
+              <div class="badge-medal-inner">
+                👁
+                <div class="badge-ribbon">RARE</div>
+              </div>
+            </div>
+
+            <div class="badge-name">Œil de <em>lynx</em></div>
+            <div class="badge-desc">Tu as identifié 3 dépenses évitables cette semaine. Ton radar anti-gaspi fonctionne.</div>
+            <div class="badge-xp-pill">+ 25 XP</div>
+
+            <div class="progress-collection">
+              <div class="pc-row">
+                <span>Collection de badges</span>
+                <span><b>7</b> / 10</span>
+              </div>
+              <div class="pc-bar"><div class="pc-bar-fill"></div></div>
+              <div style="font-size:10px;color:var(--ink-mute);margin-top:6px;">Prochain à débloquer : <b style="color:var(--primary);">Discipline</b> — reste dans ton budget Loisirs ce mois.</div>
+            </div>
+
+            <div class="badge-actions">
+              <div class="b share">Partager ↗</div>
+              <div class="b ok">Continuer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">MOMENT 02 · BADGE</span>
+        <h4>Déblocage de badge</h4>
+        <p>Modal plein écran clair, médaille en lévitation, critère rappelé, CTA de partage intégré au moment viral. Collection qui se met à jour sous les yeux.</p>
+      </div>
+    </div>
+
+    <!-- QUEST COMPLETE -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status" style="color:#fff;">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="quest-screen">
+            <div class="quest-kicker">◆ QUÊTE ACCOMPLIE · + 200 XP</div>
+            <div class="quest-check">✓</div>
+            <div class="quest-title-big">Zéro<br/><em>Fast-Food</em></div>
+            <div class="quest-tagline">7 jours sans prendre de repas à emporter. Ton portefeuille (et ton corps) te remercient.</div>
+
+            <div class="quest-stats">
+              <div class="qs-cell">
+                <div class="qs-num">7/7</div>
+                <div class="qs-lbl">Jours</div>
+              </div>
+              <div class="qs-cell">
+                <div class="qs-num">54€</div>
+                <div class="qs-lbl">Économisés</div>
+              </div>
+              <div class="qs-cell">
+                <div class="qs-num">+200</div>
+                <div class="qs-lbl">XP</div>
+              </div>
+            </div>
+
+            <div class="next-quest-card">
+              <div class="nq-head">
+                <div class="nq-tag">▸ PROCHAINE QUÊTE</div>
+                <div style="font-size:10px;color:var(--tertiary-fixed);font-family:'JetBrains Mono',monospace;">+300 XP</div>
+              </div>
+              <div class="nq-title">L'écureuil prudent</div>
+              <div class="nq-desc">Mets 10€ de côté chaque semaine pendant 4 semaines.</div>
+            </div>
+
+            <div class="quest-cta">Relever le prochain défi →</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">MOMENT 03 · QUÊTE TERMINÉE</span>
+        <h4>Fin de quête</h4>
+        <p>Fond vert forêt qui renforce la satisfaction. Stats concrètes (économies réelles). Prochaine quête proposée juste en dessous pour maintenir la chaîne.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</body>
+</html>

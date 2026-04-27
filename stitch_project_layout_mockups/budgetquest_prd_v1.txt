@@ -1,0 +1,450 @@
+**BudgetQuest**
+
+Spec fonctionnelle (PRD)
+Application gamifiee d'apprentissage du budget
+
+Version 1.0 — MVP
+Avril 2026
+Prepare pour Alexandre
+
+# Table des matieres
+
+1. Resume executif
+
+2. Enonce du probleme
+
+3. Objectifs
+
+4. Non-objectifs (hors scope)
+
+5. User Stories
+
+6. Exigences fonctionnelles
+
+7. Architecture technique
+
+8. Systeme de gamification
+
+9. Metriques de succes
+
+10. Plan de developpement MVP
+
+11. Questions ouvertes
+
+12. Risques et mitigations
+
+# 1. Resume executif
+
+BudgetQuest est une application web progressive (PWA) qui transforme l'apprentissage et la pratique du budget personnel en experience de jeu progressive. Ciblee pour les jeunes de 16 a 30 ans qui n'ont jamais fait de budget, l'app combine un outil de suivi des depenses avec un systeme de quetes, niveaux et recompenses qui motive l'utilisateur a developper de bonnes habitudes financieres.
+
+Le MVP sera une web app React deployee comme PWA, sans synchronisation bancaire. L'utilisateur saisit ses depenses manuellement, ce qui a l'avantage pedagogique de le forcer a prendre conscience de chaque dollar depense. La timeline visee est de 1 a 2 mois de developpement a temps partiel.
+
+| **Element** | **Detail** |
+| --- | --- |
+| Produit | BudgetQuest — App gamifiee de budget |
+| Plateforme | Web app React (PWA installable) |
+| Cible | Jeunes 16-30 ans, debutants en budget |
+| Modele de revenus | Freemium (gratuit + premium 4,99 $/mois) |
+| Timeline MVP | 1-2 mois (temps partiel) |
+| Sync bancaire | Non incluse au MVP (saisie manuelle) |
+| Stack technique | React + TypeScript + Supabase (ou Firebase) |
+
+# 2. Enonce du probleme
+
+84 % des jeunes de la Generation Z souhaitent etre mieux eduques en finances personnelles, mais 45 % n'ont recu aucune formation formelle avant l'age adulte. Les applications de budget existantes (YNAB, Monarch Money, EveryDollar) sont concues pour des adultes qui savent deja comment fonctionne un budget. Elles supposent des connaissances prealables et offrent une experience utilisateur qui n'engage pas les jeunes.
+
+Les applications pour adolescents (Greenlight, FamZoo, BusyKids) necessitent toutes un parent comme intermediaire et ne preparent pas a l'autonomie financiere. Il n'existe aucune solution qui cible specifiquement le jeune de 16-25 ans qui commence a gerer son propre argent, avec un accompagnement educatif integre et une experience engageante.
+
+## Qui est affecte ?
+
+Les jeunes de 16 a 30 ans qui gagnent leurs premiers revenus (emploi a temps partiel, pourboires, bourses, premier salaire) et qui n'ont jamais cree ou suivi un budget. Ce groupe represente environ 9,5 millions de personnes au Canada et plus de 65 millions aux Etats-Unis.
+
+## Cout de l'inaction
+
+Sans outil adapte, ces jeunes developpent de mauvaises habitudes financieres qui menent a l'endettement, au stress financier et a l'incapacite d'epargner. La Gen Z a un score de litteratie financiere de seulement 38 % (vs 55 % pour les baby-boomers), ce qui se traduit par des decisions financieres couteuses en debut de vie adulte.
+
+# 3. Objectifs
+
+## Objectifs utilisateur
+
+Permettre a un debutant de creer son premier budget en moins de 5 minutes
+
+Rendre le suivi des depenses engageant grace a la gamification (objectif : 60 % des utilisateurs actifs a 30 jours)
+
+Enseigner les concepts de base du budget (revenus, depenses, epargne, categories) de maniere contextuelle
+
+Aider l'utilisateur a atteindre au moins un objectif d'epargne dans les 60 premiers jours
+
+## Objectifs business
+
+Atteindre 500 utilisateurs inscrits dans les 3 premiers mois post-lancement
+
+Taux de retention a 30 jours superieur a 40 % (vs moyenne industrie de ~25 %)
+
+Taux de conversion freemium vers premium de 5 % a 6 mois
+
+Valider le product-market fit avant d'investir dans la sync bancaire
+
+# 4. Non-objectifs (hors scope MVP)
+
+**Synchronisation bancaire automatique : **Trop complexe regulatoirement et techniquement pour un MVP. La saisie manuelle a un avantage pedagogique et evite les demarches Plaid/reglementaires.
+
+**Conseils financiers personnalises : **L'app eduque mais ne donne pas de conseils specifiques (ex: "investis dans X"). Cela evite les obligations reglementaires de l'AMF.
+
+**Multi-devises / marches internationaux : **Le MVP cible le Canada (CAD). L'internationalisation viendra en phase ulterieure.
+
+**Integration avec des comptes d'investissement : **Hors scope. Le focus est sur le budget quotidien, pas la gestion de patrimoine.
+
+**Application native iOS/Android : **La PWA couvre les besoins du MVP. La conversion en app native se fera si la traction le justifie.
+
+**Fonctionnalites sociales avancees : **Le MVP inclut des classements basiques. Les defis entre amis, le partage social, et les groupes sont prevus pour la phase 2.
+
+# 5. User Stories
+
+## Persona 1 : Le debutant (16-22 ans)
+
+Etudiant ou jeune travailleur a temps partiel. N'a jamais fait de budget. Revenu mensuel de 500 a 2 000 $. Utilise son telephone pour tout.
+
+**Creer mon premier budget : **En tant que debutant, je veux etre guide pas a pas pour creer mon premier budget afin de ne pas etre intimide par le processus.
+
+**Saisir mes depenses facilement : **En tant qu'utilisateur quotidien, je veux pouvoir saisir une depense en moins de 10 secondes afin que ca ne devienne pas une corvee.
+
+**Comprendre ou va mon argent : **En tant que debutant, je veux voir une visualisation claire de mes depenses par categorie afin de comprendre mes habitudes.
+
+**Gagner des recompenses : **En tant qu'utilisateur, je veux gagner des XP et des badges quand je fais mon suivi quotidien afin de rester motive.
+
+**Apprendre en faisant : **En tant que debutant, je veux recevoir des mini-lecons au bon moment (quand elles sont pertinentes a ce que je fais) afin d'apprendre sans effort.
+
+**Definir un objectif d'epargne : **En tant qu'utilisateur, je veux definir un objectif d'epargne avec une date cible afin de savoir combien mettre de cote chaque semaine.
+
+## Persona 2 : Le jeune actif (22-30 ans)
+
+Jeune professionnel, premier vrai salaire. A essaye une app de budget mais a abandonne apres 2 semaines. Revenu mensuel de 2 000 a 4 500 $.
+
+**Budget flexible : **En tant que jeune actif, je veux pouvoir ajuster mon budget facilement quand mes depenses changent d'un mois a l'autre afin que l'app reste utile.
+
+**Voir ma progression : **En tant qu'utilisateur regulier, je veux voir clairement ma progression au fil du temps (niveau, statistiques, streaks) afin de me sentir accompli.
+
+**Recevoir des alertes intelligentes : **En tant qu'utilisateur, je veux etre notifie quand j'approche la limite d'une categorie de depenses afin d'eviter les depassements.
+
+**Mode sombre : **En tant qu'utilisateur quotidien, je veux un mode sombre afin d'utiliser l'app confortablement le soir.
+
+## Persona 3 : Edge cases
+
+**Etat vide : **En tant que nouvel utilisateur, quand je n'ai aucune donnee, je veux voir un ecran d'accueil engageant qui me guide vers ma premiere action (pas un dashboard vide).
+
+**Erreur de saisie : **En tant qu'utilisateur, je veux pouvoir modifier ou supprimer une depense saisie par erreur afin de garder mes donnees exactes.
+
+**Mois sans revenus : **En tant qu'etudiant en ete, je veux pouvoir indiquer que je n'ai pas de revenus ce mois-ci afin que l'app s'adapte a ma situation.
+
+**Reprise apres abandon : **En tant qu'utilisateur qui n'a pas ouvert l'app depuis 2 semaines, je veux une experience de "retour" encourageante (pas culpabilisante) afin de reprendre mes bonnes habitudes.
+
+# 6. Exigences fonctionnelles
+
+## Must-Have (P0) — Le MVP ne peut pas lancer sans ca
+
+### 6.1 Onboarding guide
+
+L'utilisateur est guide en 3-4 ecrans pour configurer son premier budget. Il indique ses revenus mensuels estimees, choisit parmi des categories pre-configurees (logement, nourriture, transport, loisirs, epargne), et l'app suggere une repartition basee sur la regle 50/30/20.
+
+Criteres d'acceptation :
+
+L'onboarding se complete en moins de 5 minutes
+
+L'utilisateur peut sauter l'onboarding et configurer plus tard
+
+Les categories de budget sont pre-remplies avec des suggestions
+
+Le budget suggere est base sur la regle 50/30/20 (besoins/envies/epargne)
+
+L'utilisateur peut personnaliser les montants suggeres
+
+### 6.2 Saisie rapide des depenses
+
+Ecran principal avec bouton flottant "+" pour ajouter une depense. Champs : montant (numerique), categorie (selection), note (optionnel), date (aujourd'hui par defaut). La saisie doit prendre moins de 10 secondes.
+
+Criteres d'acceptation :
+
+Le champ montant s'ouvre avec le clavier numerique
+
+Les 3 categories les plus utilisees sont affichees en raccourci
+
+La date par defaut est aujourd'hui, modifiable
+
+Confirmation visuelle + animation XP apres chaque saisie
+
+Les depenses peuvent etre modifiees ou supprimees
+
+Les depenses recurrentes peuvent etre configurees (loyer, abonnements)
+
+### 6.3 Tableau de bord
+
+Vue principale montrant : budget restant par categorie (barres de progression), depenses du mois en cours, progression du niveau/XP, et quete active.
+
+Criteres d'acceptation :
+
+Le budget restant par categorie est visible d'un coup d'oeil
+
+Les barres de progression changent de couleur (vert > jaune > rouge)
+
+Le total depense vs budget est affiche en haut
+
+La progression XP et le niveau actuel sont visibles
+
+La quete active est affichee avec sa progression
+
+### 6.4 Systeme de gamification de base
+
+Systeme d'XP, niveaux, et quetes qui recompense les bonnes habitudes. Voir la section 8 pour le detail du systeme de gamification.
+
+Criteres d'acceptation :
+
+L'utilisateur gagne des XP pour chaque depense saisie
+
+L'utilisateur gagne des XP bonus pour les streaks quotidiens
+
+Le systeme de niveaux est visible avec progression vers le prochain
+
+Au moins 5 quetes differentes sont disponibles au lancement
+
+Les badges gagnes sont affiches sur le profil
+
+Des animations celebrent les montees de niveau et badges gagnes
+
+### 6.5 Historique et statistiques
+
+Liste des transactions passees avec filtres (categorie, date, montant). Graphique en camembert des depenses par categorie. Comparaison mois precedent.
+
+Criteres d'acceptation :
+
+Les transactions sont listees du plus recent au plus ancien
+
+Filtrage par categorie, par periode (semaine/mois), par montant
+
+Graphique camembert des depenses par categorie
+
+Comparaison avec le mois precedent (+ ou - par categorie)
+
+Export des donnees en CSV
+
+### 6.6 Authentification et stockage
+
+Criteres d'acceptation :
+
+Inscription par email + mot de passe
+
+Connexion via Google OAuth (optionnel mais recommande)
+
+Les donnees sont synchronisees dans le cloud (Supabase/Firebase)
+
+L'app fonctionne hors-ligne pour la saisie (sync au retour en ligne)
+
+Les donnees personnelles sont chiffrees en transit (HTTPS)
+
+## Nice-to-Have (P1) — Ameliore significativement l'experience
+
+**Mini-lecons contextuelles : **Lecons de 2 minutes qui apparaissent au bon moment. Exemple : quand l'utilisateur cree sa premiere categorie "Epargne", une mini-lecon explique le concept du fonds d'urgence.
+
+**Notifications push (PWA) : **Rappel quotidien de saisir ses depenses, alerte quand une categorie atteint 80 %, felicitations pour les streaks.
+
+**Objectifs d'epargne visuels : **L'utilisateur definit un objectif (ex: voyage a 500 $) avec une jauge visuelle qui se remplit au fur et a mesure.
+
+**Mode sombre : **Theme sombre pour l'utilisation en soiree.
+
+**Personnalisation de l'avatar : **Avatar personnalisable qui evolue avec le niveau de l'utilisateur.
+
+## Considerations futures (P2) — A prevoir dans l'architecture
+
+**Sync bancaire (Plaid/Flinks) : **Concevoir le schema de donnees pour accueillir des transactions importees.
+
+**Defis entre amis : **Systeme social avec defis de groupe. Prevoir un modele de donnees social.
+
+**Localisation Quebec : **Categories CELI/REER, simulateur d'impots. Prevoir l'i18n des le depart.
+
+**Coaching IA : **Analyse des habitudes par IA et suggestions personnalisees.
+
+**Marketplace de quetes communautaires : **Permettre aux utilisateurs de creer et partager leurs propres quetes.
+
+# 7. Architecture technique
+
+## Stack recommande pour le MVP
+
+| **Couche** | **Technologie** | **Justification** |
+| --- | --- | --- |
+| Frontend | React 18 + TypeScript | Ecosysteme mature, PWA native, large communaute |
+| UI Framework | Tailwind CSS + Headless UI | Rapidite de dev, responsive, personnalisable |
+| State management | Zustand | Leger, simple, performant vs Redux |
+| Backend/BDD | Supabase (PostgreSQL) | Auth + BDD + API temps reel, tier gratuit genereux |
+| Hebergement | Vercel | Deploiement automatique, tier gratuit, CDN global |
+| Animations | Framer Motion | Animations fluides pour la gamification |
+| Graphiques | Recharts | Graphiques React simples et beaux |
+| PWA | Vite PWA Plugin | Service worker, installation, offline |
+| Tests | Vitest + Testing Library | Tests rapides, bonne integration React |
+
+## Schema de la base de donnees (simplifie)
+
+| **Table** | **Champs cles** | **Relations** |
+| --- | --- | --- |
+| users | id, email, display_name, avatar_config, level, xp, created_at | — |
+| budgets | id, user_id, month, year, total_income | users.id |
+| budget_categories | id, budget_id, category_name, planned_amount | budgets.id |
+| transactions | id, user_id, amount, category_id, note, date, created_at | users.id, budget_categories.id |
+| quests | id, title, description, type, xp_reward, criteria_json | — |
+| user_quests | id, user_id, quest_id, progress, status, completed_at | users.id, quests.id |
+| badges | id, name, description, icon, criteria_json | — |
+| user_badges | id, user_id, badge_id, earned_at | users.id, badges.id |
+| streaks | id, user_id, current_streak, longest_streak, last_active_date | users.id |
+| lessons | id, title, content, trigger_context, order | — |
+| user_lessons | id, user_id, lesson_id, completed_at | users.id, lessons.id |
+
+## Structure de fichiers suggeree
+
+src/
+  components/
+    common/         (Button, Input, Modal, Card...)
+    dashboard/      (BudgetBar, SpendingSummary, QuestCard...)
+    onboarding/     (StepRevenue, StepCategories, StepGoal...)
+    gamification/   (XPBar, LevelBadge, QuestList, BadgeGrid...)
+    transactions/   (TransactionForm, TransactionList, Filters...)
+    stats/          (PieChart, MonthComparison, TrendLine...)
+  hooks/            (useAuth, useBudget, useQuests, useStreak...)
+  stores/           (authStore, budgetStore, questStore...)
+  services/         (supabase.ts, questEngine.ts, xpCalculator.ts...)
+  pages/            (Dashboard, Onboarding, Stats, Profile, Quests...)
+  types/            (budget.ts, quest.ts, user.ts...)
+  utils/            (formatCurrency, dateHelpers, xpLevels...)
+
+# 8. Systeme de gamification
+
+## 8.1 Systeme d'XP et niveaux
+
+L'XP est la monnaie de progression de l'app. Chaque action positive rapporte des XP. Le nombre d'XP necessaire pour monter de niveau augmente progressivement (courbe logarithmique).
+
+| **Action** | **XP gagnes** | **Frequence max** |
+| --- | --- | --- |
+| Saisir une depense | +5 XP | Illimite |
+| Saisir toutes ses depenses du jour | +15 XP (bonus) | 1x/jour |
+| Maintenir un streak de 7 jours | +50 XP | 1x/semaine |
+| Completer une quete | +25 a 100 XP | Variable |
+| Rester dans le budget d'une categorie (fin de mois) | +30 XP par categorie | 1x/mois |
+| Completer une mini-lecon | +10 XP | 1x/lecon |
+| Atteindre un objectif d'epargne | +200 XP | Variable |
+
+| **Niveau** | **XP requis (cumul)** | **Titre** |
+| --- | --- | --- |
+| 1 | 0 | Debutant financier |
+| 2 | 100 | Apprenti budgeteur |
+| 3 | 300 | Compteur de sous |
+| 4 | 600 | Gestionnaire en herbe |
+| 5 | 1 000 | Planificateur avise |
+| 6 | 1 500 | Stratege financier |
+| 7 | 2 200 | Expert budgetaire |
+| 8 | 3 000 | Maitre des finances |
+| 9 | 4 000 | Sage financier |
+| 10 | 5 500 | Legende du budget |
+
+## 8.2 Quetes MVP (5 quetes minimum)
+
+| **Quete** | **Description** | **Critere** | **Recompense** |
+| --- | --- | --- | --- |
+| Premiere depense | Saisis ta premiere depense | Ajouter 1 transaction | 10 XP + badge "Premier pas" |
+| Semaine complete | Saisis tes depenses 7 jours de suite | Streak de 7 jours | 50 XP + badge "Regulier" |
+| Budget respecte | Reste dans ton budget pour 1 categorie ce mois | Fin de mois sous le budget | 30 XP + badge "Discipline" |
+| Chasseur d'economies | Identifie 3 depenses que tu aurais pu eviter | Tagger 3 depenses "evitable" | 25 XP + badge "Oeil de lynx" |
+| Premier objectif | Definis et atteins un objectif d'epargne | Objectif complete | 200 XP + badge "Epargnant" |
+
+## 8.3 Badges MVP
+
+| **Badge** | **Critere** | **Rarete** |
+| --- | --- | --- |
+| Premier pas | Saisir sa premiere depense | Commun |
+| Regulier | Streak de 7 jours consecutifs | Commun |
+| Discipline | Respecter le budget d'une categorie | Peu commun |
+| Oeil de lynx | Identifier 3 depenses evitables | Peu commun |
+| Epargnant | Atteindre un objectif d'epargne | Rare |
+| Marathonien | Streak de 30 jours consecutifs | Rare |
+| Maitre budgeteur | Respecter toutes les categories 1 mois | Epique |
+| Premier mois | Completer un mois complet de suivi | Commun |
+| Etudiant modele | Completer 5 mini-lecons | Peu commun |
+| Legendaire | Atteindre le niveau 10 | Legendaire |
+
+## 8.4 Streaks
+
+Un streak est maintenu si l'utilisateur saisit au moins une depense dans une journee. Le streak se reinitialise si un jour est manque. Un "bouclier de streak" (fonctionnalite premium) protege contre 1 jour manque par semaine.
+
+# 9. Metriques de succes
+
+## Indicateurs avances (1-4 semaines post-lancement)
+
+| **Metrique** | **Cible** | **Seuil de succes** | **Objectif stretch** | **Methode** |
+| --- | --- | --- | --- | --- |
+| Inscriptions | 500 en 3 mois | 300 | 1 000 | Supabase Auth analytics |
+| Taux d'activation | 70 % completent l'onboarding | 50 % | 80 % | Evenement "onboarding_complete" |
+| DAU/MAU | 25 % | 15 % | 35 % | Supabase analytics |
+| Saisies/jour/utilisateur actif | 2+ | 1 | 4+ | Compteur transactions/jour |
+| Temps moyen de saisie | < 10 secondes | < 15 s | < 7 s | Timestamp debut/fin saisie |
+| Taux de completion onboarding | 70 % | 50 % | 85 % | Funnel analytics |
+
+## Indicateurs retardes (1-3 mois post-lancement)
+
+| **Metrique** | **Cible** | **Seuil de succes** | **Objectif stretch** | **Methode** |
+| --- | --- | --- | --- | --- |
+| Retention J7 | 50 % | 35 % | 60 % | Cohorte Supabase |
+| Retention J30 | 40 % | 25 % | 50 % | Cohorte Supabase |
+| Streak moyen | 5+ jours | 3 jours | 10 jours | Table streaks |
+| Quetes completees/utilisateur | 3+ | 1 | 5+ | Table user_quests |
+| Conversion premium | 5 % | 2 % | 8 % | Stripe dashboard |
+| NPS | 40+ | 20 | 60 | Sondage in-app trimestriel |
+
+# 10. Plan de developpement MVP
+
+Timeline : 6 a 8 semaines a temps partiel (~15-20 h/semaine). Total estime : 100-150 heures de developpement.
+
+| **Semaine** | **Focus** | **Livrables** | **Heures estimees** |
+| --- | --- | --- | --- |
+| Semaine 1 | Setup + Auth + BDD | Projet React + TypeScript, config Supabase, auth email + Google, schema BDD, deploiement Vercel | 15-20 h |
+| Semaine 2 | Onboarding + Budget | Flow onboarding 3-4 ecrans, creation budget avec categories, regle 50/30/20, stockage BDD | 15-20 h |
+| Semaine 3 | Saisie + Dashboard | Formulaire saisie rapide, dashboard avec barres de progression, liste transactions | 15-20 h |
+| Semaine 4 | Gamification | Systeme XP + niveaux, 5 quetes, 10 badges, animations Framer Motion, streaks | 20-25 h |
+| Semaine 5 | Stats + Polish | Graphiques (Recharts), comparaison mensuelle, export CSV, mode sombre, PWA config | 15-20 h |
+| Semaine 6 | Tests + Lancement | Tests unitaires, corrections bugs, landing page, deploiement production, beta test | 15-20 h |
+| Buffer | Semaines 7-8 | Buffer pour imprevu, polish UI, corrections post-beta, mini-lecons (P1) | 10-20 h |
+
+## Definition de "Done" pour le MVP
+
+L'utilisateur peut s'inscrire, creer un budget, et saisir des depenses
+
+Le dashboard affiche le budget restant par categorie
+
+Le systeme d'XP, niveaux et quetes fonctionne
+
+L'app est installable comme PWA sur mobile
+
+Les donnees persistent dans Supabase
+
+L'app est deployee et accessible publiquement
+
+Au moins 5 personnes ont teste la beta et donne du feedback
+
+# 11. Questions ouvertes
+
+| **Question** | **Responsable** | **Bloquant ?** | **Notes** |
+| --- | --- | --- | --- |
+| Quel processeur de paiement utiliser pour le premium ? | Dev | Non (post-MVP) | Stripe recommande. A configurer apres validation du MVP. |
+| Faut-il supporter le francais ET l'anglais au lancement ? | Produit | Non | Recommandation : francais seulement pour MVP, i18n prete pour v2. |
+| Comment gerer les fuseaux horaires pour les streaks ? | Dev | Oui | Utiliser le fuseau local de l'utilisateur. Stocker en UTC. |
+| Politique de confidentialite et CGU necessaires ? | Legal | Oui | Obligatoire avant lancement. Utiliser un generateur puis faire reviser. |
+| Hebergement des donnees au Canada requis (LPRPDE) ? | Legal | Non | Supabase offre des regions canadiennes. A confirmer. |
+| Comment mesurer le "temps de saisie" sans etre intrusif ? | Dev | Non | Timestamp au focus du champ montant + timestamp a la soumission. |
+| Faut-il un systeme d'abonnement des le MVP ou l'ajouter plus tard ? | Produit | Non | Recommandation : lancer gratuit, ajouter premium apres 500 users. |
+
+# 12. Risques et mitigations
+
+| **Risque** | **Probabilite** | **Impact** | **Mitigation** |
+| --- | --- | --- | --- |
+| La gamification est percue comme infantile par les 25-30 ans | Moyenne | Moyen | Design sobre et mature. Les elements de jeu sont subtils (XP, progression) plutot que cartoonesques. Tests utilisateurs pre-lancement. |
+| Abandon apres la nouveaute initiale (churn J30) | Elevee | Eleve | Quetes renouvelees chaque semaine. Systeme de streaks. Notifications de rappel intelligentes (pas spam). |
+| Complexite technique sous-estimee | Moyenne | Moyen | Architecture simple (pas de sync bancaire). Stack eprouve. Buffer de 2 semaines dans le planning. |
+| Difficulte d'acquisition des premiers utilisateurs | Elevee | Eleve | Beta test avec 10-20 personnes du reseau. Posts Reddit r/PersonalFinanceCanada, r/Quebec. TikTok/Instagram courtes videos. |
+| Problemes de confidentialite des donnees financieres | Faible | Eleve | HTTPS obligatoire. Auth Supabase. Pas de stockage local de donnees sensibles. Politique de confidentialite claire. |
+| Un concurrent lance un produit similaire | Faible | Moyen | Vitesse d'execution. Niche francophone. Communaute engagee. |

@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1500" />
+<title>BudgetQuest — Livraison 4 · Profil & Transactions</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+  }
+  .app-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .app-title em { font-style: italic; color: var(--secondary); font-weight: 500; }
+  .gear {
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-size: 16px;
+    border: 1px solid rgba(17, 0, 115, 0.06);
+  }
+  .scroll { flex: 1; overflow: hidden; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Profile */
+  .profile-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 18px;
+    padding: 18px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-hero::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--tertiary-fixed);
+    opacity: 0.1;
+  }
+  .avatar {
+    width: 60px; height: 60px;
+    border-radius: 20px;
+    background: var(--tertiary-fixed);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 28px;
+    font-style: italic;
+  }
+  .profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .profile-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .profile-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--tertiary-fixed);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .xp-bar {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    height: 8px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .xp-fill {
+    background: var(--tertiary-fixed);
+    height: 100%;
+    border-radius: 999px;
+    width: 68%;
+  }
+  .xp-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.08em;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid rgba(17, 0, 115, 0.05);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+  .see-all {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .bdg {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--surface-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--primary);
+    position: relative;
+  }
+  .bdg.got {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: var(--tertiary-fixed);
+  }
+  .bdg.locked { opacity: 0.3; color: var(--ink-mute); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-c {
+    text-align: center;
+    padding: 10px 4px;
+    background: var(--surface-low);
+    border-radius: 12px;
+  }
+  .stat-c .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--primary);
+  }
+  .stat-c .l {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .menu-list { display: flex; flex-direction: column; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid rgba(17, 0, 115, 0.04);
+    gap: 12px;
+  }
+  .menu-item:first-child { border-radius: 14px 14px 0 0; }
+  .menu-item:last-child { border-radius: 0 0 14px 14px; border-bottom: none; }
+  .menu-ico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--surface-container);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-size: 13px;
+  }
+  .menu-txt { flex: 1; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .menu-arr { color: var(--ink-mute); font-size: 13px; }
+
+  /* Transactions */
+  .filter-chips {
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+    padding-bottom: 2px;
+  }
+  .chip {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid rgba(17, 0, 115, 0.08);
+    color: var(--ink);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .day-section {
+    margin-top: 6px;
+  }
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  .tx-list {
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(17, 0, 115, 0.05);
+  }
+  .tx {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 10px;
+    padding: 10px 12px;
+    align-items: center;
+    border-bottom: 1px solid rgba(17, 0, 115, 0.04);
+  }
+  .tx:last-child { border-bottom: none; }
+  .tx-ico {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--surface-container);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .tx-ico.food { background: rgba(245, 158, 11, 0.15); }
+  .tx-ico.transp { background: rgba(0, 178, 123, 0.12); }
+  .tx-ico.leisure { background: rgba(131, 26, 218, 0.12); }
+  .tx-ico.income { background: var(--tertiary-fixed); }
+  .tx-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .tx-meta {
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 1px;
+  }
+  .tx-amt {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .tx-amt.neg { color: var(--danger); }
+  .tx-amt.pos { color: var(--good); }
+  .tx-xp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-top: 1px;
+    text-align: right;
+  }
+
+  /* Transaction detail */
+  .back-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+  }
+  .back-btn {
+    width: 34px; height: 34px;
+    border-radius: 11px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    border: 1px solid rgba(17, 0, 115, 0.06);
+    font-size: 18px;
+  }
+  .detail-amount {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 52px;
+    color: var(--danger);
+    letter-spacing: -0.03em;
+    text-align: center;
+    margin: 20px 0 4px;
+  }
+  .detail-amount em { font-size: 26px; }
+  .detail-sub {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .detail-field {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    border: 1px solid rgba(17, 0, 115, 0.05);
+  }
+  .df-label {
+    font-size: 10px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .df-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .df-arr { color: var(--ink-mute); }
+
+  .xp-callout {
+    background: linear-gradient(135deg, var(--tertiary-fixed) 0%, var(--tertiary-dim) 100%);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .xp-callout-ico {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--tertiary-fixed);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-style: italic;
+    font-size: 15px;
+  }
+  .xp-callout-txt {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .xp-callout-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .actions-bottom {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+  }
+  .act {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+  }
+  .act.del {
+    background: rgba(186, 26, 26, 0.08);
+    color: var(--danger);
+  }
+  .act.edit {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+  }
+
+</style>
+</head>
+<body>
+<main class="doc">
+
+<header class="doc-head">
+  <div>
+    <div class="doc-head-meta">
+      <span>LIVRAISON 04 / 06</span>
+      <span>PROFIL & TRANSACTIONS</span>
+      <span>4 ÉCRANS</span>
+    </div>
+    <h1>Profil, historique,<br/><em>détail transaction</em>.</h1>
+    <p class="lead" style="margin-top:24px;">
+      L'onglet Profil (jamais designé), la liste complète des transactions avec filtres,
+      et l'écran de détail qui permet d'éditer ou supprimer une dépense.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="screens-grid cols-4">
+
+    <!-- PROFIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div class="app-header">
+              <div class="app-title">Mon <em>profil</em></div>
+              <div class="gear">⚙</div>
+            </div>
+
+            <div class="scroll">
+              <div class="profile-hero">
+                <div class="profile-name-row">
+                  <div class="avatar">A</div>
+                  <div>
+                    <div class="profile-name">Alex</div>
+                    <div class="profile-level">NIV. 14 · MAÎTRE DE L'ÉPARGNE</div>
+                  </div>
+                </div>
+                <div class="xp-bar"><div class="xp-fill"></div></div>
+                <div class="xp-meta">
+                  <span>2 450 XP</span>
+                  <span>550 XP → NIV. 15</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Collection de badges</div>
+                  <div class="see-all">7/10</div>
+                </div>
+                <div class="badge-grid">
+                  <div class="bdg got">✦</div>
+                  <div class="bdg got">◆</div>
+                  <div class="bdg got">👁</div>
+                  <div class="bdg got">🌿</div>
+                  <div class="bdg got">⚡</div>
+                  <div class="bdg got">🏆</div>
+                  <div class="bdg got">💎</div>
+                  <div class="bdg locked">🔒</div>
+                  <div class="bdg locked">🔒</div>
+                  <div class="bdg locked">🔒</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Mes stats</div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat-c"><div class="n">23</div><div class="l">Streak max</div></div>
+                  <div class="stat-c"><div class="n">184</div><div class="l">Dépenses</div></div>
+                  <div class="stat-c"><div class="n">6</div><div class="l">Quêtes OK</div></div>
+                </div>
+              </div>
+
+              <div class="menu-list">
+                <div class="menu-item">
+                  <div class="menu-ico">🎯</div>
+                  <div class="menu-txt">Mes objectifs</div>
+                  <div class="menu-arr">›</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-ico">🗂</div>
+                  <div class="menu-txt">Catégories</div>
+                  <div class="menu-arr">›</div>
+                </div>
+                <div class="menu-item">
+                  <div class="menu-ico">⚙</div>
+                  <div class="menu-txt">Paramètres</div>
+                  <div class="menu-arr">›</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabbar" style="margin:10px -20px -16px;">
+              <div class="tabbar-item"><div class="icon">◨</div>DASH</div>
+              <div class="tabbar-item"><div class="icon">📊</div>STATS</div>
+              <div class="tabbar-item"><div class="icon">◆</div>QUÊTES</div>
+              <div class="tabbar-item active"><div class="icon">👤</div>PROFIL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">PROFIL</span>
+        <h4>Hub personnel</h4>
+        <p>Avatar + niveau en hero, collection de badges visible d'un coup d'œil, stats clés, menu vers objectifs/catégories/paramètres.</p>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS LIST -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div class="app-header">
+              <div class="app-title"><em>Historique</em></div>
+              <div class="gear">⚲</div>
+            </div>
+
+            <div class="scroll">
+              <div class="filter-chips">
+                <div class="chip active">Tout · 31</div>
+                <div class="chip">Juin</div>
+                <div class="chip">↓ Montant</div>
+                <div class="chip">Catégories</div>
+              </div>
+
+              <div class="day-section">
+                <div class="day-head"><span>AUJOURD'HUI · 14 JUIN</span><span>−62,50€</span></div>
+                <div class="tx-list">
+                  <div class="tx">
+                    <div class="tx-ico food">🍽</div>
+                    <div>
+                      <div class="tx-name">Supermarché Casino</div>
+                      <div class="tx-meta">14:20 · Nourriture</div>
+                    </div>
+                    <div>
+                      <div class="tx-amt neg">−42,50€</div>
+                      <div class="tx-xp">+5 XP</div>
+                    </div>
+                  </div>
+                  <div class="tx">
+                    <div class="tx-ico transp">🚊</div>
+                    <div>
+                      <div class="tx-name">Navigo mensuel</div>
+                      <div class="tx-meta">09:10 · Transport</div>
+                    </div>
+                    <div>
+                      <div class="tx-amt neg">−20,00€</div>
+                      <div class="tx-xp">+5 XP</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="day-section">
+                <div class="day-head"><span>HIER · 13 JUIN</span><span>+430,01€</span></div>
+                <div class="tx-list">
+                  <div class="tx">
+                    <div class="tx-ico income">💼</div>
+                    <div>
+                      <div class="tx-name">Salaire Freelance</div>
+                      <div class="tx-meta">10:00 · Revenus</div>
+                    </div>
+                    <div>
+                      <div class="tx-amt pos">+450,00€</div>
+                    </div>
+                  </div>
+                  <div class="tx">
+                    <div class="tx-ico leisure">🎮</div>
+                    <div>
+                      <div class="tx-name">Steam Games</div>
+                      <div class="tx-meta">21:05 · Loisirs</div>
+                    </div>
+                    <div>
+                      <div class="tx-amt neg">−19,99€</div>
+                      <div class="tx-xp">+8 XP</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="day-section">
+                <div class="day-head"><span>12 JUIN</span><span>−11,80€</span></div>
+                <div class="tx-list">
+                  <div class="tx">
+                    <div class="tx-ico food">☕</div>
+                    <div>
+                      <div class="tx-name">Café du coin</div>
+                      <div class="tx-meta">08:40 · Nourriture</div>
+                    </div>
+                    <div>
+                      <div class="tx-amt neg">−4,20€</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabbar" style="margin:10px -20px -16px;">
+              <div class="tabbar-item active"><div class="icon">◨</div>DASH</div>
+              <div class="tabbar-item"><div class="icon">📊</div>STATS</div>
+              <div class="tabbar-item"><div class="icon">◆</div>QUÊTES</div>
+              <div class="tabbar-item"><div class="icon">👤</div>PROFIL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">HISTORIQUE</span>
+        <h4>Liste & filtres</h4>
+        <p>Groupage par jour, filtres rapides en chips, total journalier à droite, XP gagnés rappelés sous chaque montant.</p>
+      </div>
+    </div>
+
+    <!-- TRANSACTION DETAIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div class="back-bar">
+              <div class="back-btn">←</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute);letter-spacing:0.14em;">DÉTAIL</div>
+            </div>
+
+            <div class="detail-amount">−42,50<em>€</em></div>
+            <div class="detail-sub">14 JUIN · 14H20</div>
+
+            <div style="margin-top:24px;">
+              <div class="detail-field">
+                <div>
+                  <div class="df-label">Libellé</div>
+                  <div class="df-value">Supermarché Casino</div>
+                </div>
+                <div class="df-arr">›</div>
+              </div>
+              <div class="detail-field">
+                <div>
+                  <div class="df-label">Catégorie</div>
+                  <div class="df-value">🍽 Nourriture</div>
+                </div>
+                <div class="df-arr">›</div>
+              </div>
+              <div class="detail-field">
+                <div>
+                  <div class="df-label">Date</div>
+                  <div class="df-value">14 juin 2024, 14:20</div>
+                </div>
+                <div class="df-arr">›</div>
+              </div>
+              <div class="detail-field">
+                <div>
+                  <div class="df-label">Note</div>
+                  <div class="df-value" style="color:var(--ink-mute);font-weight:400;font-style:italic;">Courses de la semaine…</div>
+                </div>
+                <div class="df-arr">›</div>
+              </div>
+            </div>
+
+            <div class="xp-callout">
+              <div class="xp-callout-ico">X</div>
+              <div class="xp-callout-txt">Cette saisie t'a rapporté</div>
+              <div class="xp-callout-num">+5 XP</div>
+            </div>
+
+            <div style="background:rgba(245,158,11,0.1);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;align-items:start;">
+              <div style="font-size:14px;">⚠</div>
+              <div style="font-size:11px;color:#92400e;line-height:1.4;">
+                <b>Dépense évitable ?</b> Tagge-la pour faire avancer ta quête <b>Œil de lynx</b>.
+              </div>
+            </div>
+
+            <div class="actions-bottom">
+              <div class="act del">Supprimer</div>
+              <div class="act edit">Modifier</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">DÉTAIL DÉPENSE</span>
+        <h4>Éditer / supprimer</h4>
+        <p>Montant en hero, champs éditables un par un. Rappel des XP gagnés, hint contextuel pour tagger la dépense (progression de quête).</p>
+      </div>
+    </div>
+
+    <!-- QUEST DETAIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div class="back-bar">
+              <div class="back-btn">←</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute);letter-spacing:0.14em;">QUÊTE ACTIVE</div>
+            </div>
+
+            <div style="margin-top:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:18px;padding:18px;color:#fff;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.16em;color:var(--tertiary-fixed);">◆ HEBDOMADAIRE · +200 XP</div>
+              <div style="font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1.1;margin-top:6px;letter-spacing:-0.02em;">Chasseur<br/><em style="color:var(--tertiary-fixed);font-style:italic;font-weight:500;">d'économies</em></div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:10px;line-height:1.45;">Épargne 50€ sur tes repas cette semaine.</div>
+
+              <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;margin-top:16px;">
+                <span>PROGRESSION</span>
+                <span style="color:var(--tertiary-fixed);">34€ / 50€</span>
+              </div>
+              <div class="xp-bar" style="margin-top:6px;"><div class="xp-fill" style="width:68%;"></div></div>
+            </div>
+
+            <div class="card" style="margin-top:10px;">
+              <div class="card-title" style="margin-bottom:8px;">Jour par jour</div>
+              <div style="display:flex;gap:4px;justify-content:space-between;">
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--tertiary-fixed);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;">✓</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">LUN</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--tertiary-fixed);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;">✓</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">MAR</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--tertiary-fixed);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;">✓</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">MER</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:rgba(186,26,26,0.15);display:flex;align-items:center;justify-content:center;color:var(--danger);font-weight:700;font-size:12px;">×</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">JEU</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--tertiary-fixed);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;">✓</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">VEN</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--surface-container);display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-size:12px;">·</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">SAM</div></div>
+                <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:8px;background:var(--surface-container);display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-size:12px;">·</div><div style="font-size:8px;color:var(--ink-mute);margin-top:3px;">DIM</div></div>
+              </div>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#0d2e23,#002416);border-radius:14px;padding:14px;margin-top:10px;color:#fff;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.16em;color:var(--tertiary-fixed);">◆ CONSEIL DU SAGE</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.9);margin-top:6px;line-height:1.5;">Évite de commander à emporter jeudi prochain — tu rattraperas le retard.</div>
+            </div>
+
+            <div class="actions-bottom">
+              <div class="act del" style="background:var(--surface);color:var(--ink);border:1px solid rgba(17,0,115,0.08);">Abandonner</div>
+              <div class="act edit">Continuer →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">DÉTAIL QUÊTE</span>
+        <h4>Suivi d'une quête active</h4>
+        <p>Progression visuelle + grille 7 jours + conseil du Sage. L'utilisateur voit exactement ce qui a marché/raté.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</body>
+</html>

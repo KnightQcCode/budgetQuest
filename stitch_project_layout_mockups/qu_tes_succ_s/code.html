@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002113",
+                        "on-surface": "#111c2d",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container": "#e7eeff",
+                        "secondary-fixed": "#f0dbff",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "surface-dim": "#cfdaf2",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#9390ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#00b27b",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#003c27",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "outline": "#77767e",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "primary-container": "#2000b0",
+                        "on-surface-variant": "#46464d",
+                        "on-primary": "#ffffff",
+                        "primary": "#110073",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-surface": "#263143",
+                        "primary-fixed": "#e2dfff",
+                        "on-background": "#111c2d",
+                        "tertiary": "#002416",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-high": "#dee8ff",
+                        "surface": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#831ada",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c5ce",
+                        "secondary-container": "#9e41f5",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#2c0051"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-[0_32px_64px_rgba(17,0,115,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-secondary to-primary flex items-center justify-center text-white font-bold text-xs ring-4 ring-surface-container-low">
+                    LVL 12
+                </div>
+<h1 class="text-2xl font-extrabold text-[#110073] tracking-tighter font-headline">BudgetQuest</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</div>
+<div class="bg-slate-200/50 h-[2px] w-full"></div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-8">
+<!-- Hero Section: Progress & Level -->
+<section class="relative overflow-hidden rounded-xl bg-primary p-8 text-white shadow-2xl">
+<div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-secondary/30 rounded-full blur-[80px]"></div>
+<div class="absolute bottom-0 left-0 -ml-12 -mb-12 w-48 h-48 bg-tertiary-fixed/20 rounded-full blur-[60px]"></div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="space-y-2">
+<p class="font-headline font-bold text-tertiary-fixed tracking-wider text-xs uppercase">Niveau Actuel</p>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight">Maître de l'Épargne</h2>
+<p class="text-white/70 text-sm max-w-xs">Encore 450 XP pour atteindre le Niveau 13 et débloquer le coffre mystère !</p>
+</div>
+<div class="w-full md:w-72 space-y-3">
+<div class="flex justify-between text-xs font-bold font-headline uppercase tracking-widest">
+<span>XP: 2550</span>
+<span class="text-tertiary-fixed">3000 XP</span>
+</div>
+<div class="h-3 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary-fixed-dim to-tertiary-fixed rounded-full shadow-[0_0_15px_rgba(111,251,190,0.5)]" style="width: 85%;"></div>
+</div>
+<p class="text-right text-[10px] text-white/50 italic">Prochaine récompense : Badge "Visionnaire"</p>
+</div>
+</div>
+</section>
+<!-- Quêtes en cours -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold font-headline text-primary tracking-tight">Quêtes en cours</h3>
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-xs font-bold rounded-full">3 Actives</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Quest Card 1 -->
+<div class="bg-surface-container-low p-5 rounded-xl border-l-4 border-secondary flex flex-col justify-between h-full group hover:shadow-lg transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline">Zéro Fast-Food</h4>
+<p class="text-xs text-on-surface-variant">Ne mange pas dehors pendant 7 jours</p>
+</div>
+</div>
+<span class="text-xs font-bold text-secondary">+200 XP</span>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">
+<span>Progression</span>
+<span>5 / 7 Jours</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 71%;"></div>
+</div>
+</div>
+</div>
+<!-- Quest Card 2 -->
+<div class="bg-surface-container-low p-5 rounded-xl border-l-4 border-tertiary-fixed-dim flex flex-col justify-between h-full group hover:shadow-lg transition-all duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed/10 flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">savings</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline">L'Écureuil Prudent</h4>
+<p class="text-xs text-on-surface-variant">Mettre 50€ de côté cette semaine</p>
+</div>
+</div>
+<span class="text-xs font-bold text-tertiary-fixed-variant">+150 XP</span>
+</div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">
+<span>Progression</span>
+<span>30€ / 50€</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Badges & Leaderboard -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Badges Gallery (Col-span 2) -->
+<section class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<h3 class="text-xl font-bold font-headline text-primary tracking-tight mb-6">Collection de Badges</h3>
+<div class="grid grid-cols-4 sm:grid-cols-6 gap-6">
+<!-- Unlocked Badges -->
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-300 to-orange-500 p-0.5 shadow-lg group-hover:scale-110 transition-transform">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-500" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-center">Pionnier</span>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 p-0.5 shadow-lg group-hover:scale-110 transition-transform">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-center">Décollage</span>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-emerald-700 p-0.5 shadow-lg group-hover:scale-110 transition-transform">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-700" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-center">Éco-Sage</span>
+</div>
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-fuchsia-600 p-0.5 shadow-lg group-hover:scale-110 transition-transform">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+<span class="material-symbols-outlined text-fuchsia-600" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-center">Précieux</span>
+</div>
+<!-- Locked Badges -->
+<div class="flex flex-col items-center gap-2 grayscale opacity-40">
+<div class="w-14 h-14 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">lock</span>
+</div>
+<span class="text-[10px] font-bold text-center">Visionnaire</span>
+</div>
+<div class="flex flex-col items-center gap-2 grayscale opacity-40">
+<div class="w-14 h-14 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">lock</span>
+</div>
+<span class="text-[10px] font-bold text-center">Magnat</span>
+</div>
+<div class="flex flex-col items-center gap-2 grayscale opacity-40">
+<div class="w-14 h-14 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">lock</span>
+</div>
+<span class="text-[10px] font-bold text-center">Gourou</span>
+</div>
+</div>
+</section>
+<!-- Leaderboard Simplified -->
+<section class="bg-surface-container-high p-6 rounded-xl">
+<h3 class="text-xl font-bold font-headline text-primary tracking-tight mb-6">Classement Amis</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-white/50 p-3 rounded-lg border border-white">
+<span class="text-sm font-bold text-on-surface-variant w-4">1</span>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="portrait of a young smiling man with trendy glasses in a urban city background with soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnzevaQfQZqebiqI3hATxUcIjDkWafY1nMkiAEcS-U1GSkKEVeZZB1jNA0h45sSHcw0k_75zb0pe-LKD_jCAVfcUlcoSu6qALEIz4Fmu9HmbGFPyTtRcMl_XNr7F5wMdcsLllFHCRM0nAcT4QxOubPxFhzBo34OmIfuSXxJ5Ez3LRPCE0JkzX_FGMF362mAsi10q6U1Q6pslH7Flv6362Ox6yZxpgFHc_AfiXIYZ-WFbIBvCr-hk_15XsZNFygv_xB_8T3PqwNjN4"/>
+</div>
+<span class="flex-grow font-semibold text-sm">Lucas</span>
+<span class="text-xs font-bold text-primary">4200 XP</span>
+</div>
+<div class="flex items-center gap-4 bg-primary/10 p-3 rounded-lg ring-2 ring-primary/20">
+<span class="text-sm font-bold text-primary w-4">2</span>
+<div class="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="portrait of a young cheerful woman with curly hair and casual bright clothing in a minimalist studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhKfGkKJqfcs74aDizgFW6MRKEVZF5GoWEYMvRexGKkVXWRtuMWgSmjd-Afp8YO2aZosFbm2OXyZScgznc89hsg-XTOO8eQUQS9FjAt127xSGqXNm8la2tFhKsnjv_xzqVCleaU1pVtmABRN27xeW237eoWwjY26N-fI7LSjUxHvOX0h6MEpI_0ihNBYFPk1GiqQ3xJsaG8FLG4WxFtuVbq6mKB4Iclq-exy2Yi1dYJhaD6Pu5nCx1Hc4sMjFxkfbhYB-oBEgTGqw"/>
+</div>
+<span class="flex-grow font-bold text-sm text-primary">Moi</span>
+<span class="text-xs font-bold text-primary">2550 XP</span>
+</div>
+<div class="flex items-center gap-4 bg-white/50 p-3 rounded-lg border border-white">
+<span class="text-sm font-bold text-on-surface-variant w-4">3</span>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="close-up of a stylish young man with a short beard looking confidently at the camera in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6LtKuYobWx3FEv5ix1Bwy7RiCQt4XXqL52PBxeFDoSQHNFN8FPd35WNPqa5zViqgJAEKbMoG6X5HPT4EJ2dOP7flK_AIa34k-BkhVDMIoqgqRzviWVh8qXwggxtRKsy4xbUifSB8HzKn8Jtu-GckDYb1ngOnT_uplonWlP9ITS1J-2re5QJY6yq604_NqYWlOQrfN2NT0eGGydXkD4h4kvG9YSk_DVqEt3rOygoKYuXPr8bxOmQ5kFd6StliwNAedh838BkipZOE"/>
+</div>
+<span class="flex-grow font-semibold text-sm">Kevin</span>
+<span class="text-xs font-bold text-primary">2100 XP</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 text-sm font-bold text-secondary bg-secondary/5 rounded-full hover:bg-secondary/10 transition-colors">Voir tout le classement</button>
+</section>
+</div>
+<!-- Next Reward Card -->
+<section class="bg-surface-container-low p-6 rounded-xl border-2 border-dashed border-tertiary-fixed-dim/50 flex flex-col md:flex-row items-center gap-6">
+<div class="w-20 h-20 bg-tertiary-fixed/20 rounded-full flex items-center justify-center text-tertiary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">redeem</span>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h4 class="text-lg font-bold font-headline text-on-surface">Prochaine récompense à débloquer</h4>
+<p class="text-sm text-on-surface-variant">Badge "Visionnaire" + 500 pièces Bonus</p>
+</div>
+<button class="px-8 py-3 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-bold shadow-lg hover:scale-105 transition-transform">Explorer</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/90 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.04)] rounded-t-[2rem]">
+<div class="flex justify-around items-center px-4 pb-6 pt-3">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#831ada] transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#831ada] transition-all" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Stats</span>
+</a>
+<!-- Quêtes (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#831ada]/10 text-[#831ada] rounded-[1.25rem] px-5 py-2 translate-y-[-2px] duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Quêtes</span>
+</a>
+<!-- Profil -->
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:text-[#831ada] transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Profil</span>
+</a>
+</div>
+</nav>
+</body></html>

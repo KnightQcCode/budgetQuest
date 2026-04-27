@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#d8e3fb",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002113",
+                        "on-surface": "#111c2d",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container": "#e7eeff",
+                        "secondary-fixed": "#f0dbff",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "surface-dim": "#cfdaf2",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#9390ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#00b27b",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#003c27",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "outline": "#77767e",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "primary-container": "#2000b0",
+                        "on-surface-variant": "#46464d",
+                        "on-primary": "#ffffff",
+                        "primary": "#110073",
+                        "surface-container-low": "#f0f3ff",
+                        "inverse-surface": "#263143",
+                        "primary-fixed": "#e2dfff",
+                        "on-background": "#111c2d",
+                        "tertiary": "#002416",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-high": "#dee8ff",
+                        "surface": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#831ada",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c5ce",
+                        "secondary-container": "#9e41f5",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#2c0051"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Progress Header Section -->
+<header class="w-full max-w-xl mx-auto px-6 pt-12 pb-6">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-secondary font-bold text-xs uppercase tracking-widest font-label">Étape 1 sur 4</span>
+<h2 class="text-primary text-xl font-extrabold tracking-tight">Configuration des revenus</h2>
+</div>
+<div class="text-right">
+<span class="text-on-surface-variant text-sm font-medium">Progression : 25%</span>
+</div>
+</div>
+<!-- XP-style Progress Bar -->
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-tertiary-fixed-dim to-tertiary-fixed w-1/4 rounded-full shadow-[0_0_12px_rgba(111,251,190,0.5)]"></div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-6 pb-20 max-w-3xl mx-auto w-full">
+<!-- Main Content Card -->
+<div class="w-full space-y-12">
+<!-- Motivational Intro -->
+<section class="text-center space-y-4">
+<div class="inline-flex items-center justify-center p-3 rounded-2xl bg-secondary-fixed mb-2">
+<span class="material-symbols-outlined text-secondary text-3xl">account_balance_wallet</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold text-primary tracking-tight leading-tight">
+                    Commençons par <span class="text-secondary">votre trésor</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-md mx-auto leading-relaxed">
+                    Pour bâtir votre stratégie de conquête financière, nous devons connaître les ressources qui alimentent votre quête chaque mois.
+                </p>
+</section>
+<!-- Input Section -->
+<section class="space-y-8">
+<div class="relative group">
+<!-- Prominent Currency Input -->
+<div class="flex flex-col items-center">
+<div class="flex items-center text-primary-container transition-all duration-300">
+<span class="text-4xl md:text-6xl font-bold mr-2">€</span>
+<input autofocus="" class="bg-transparent border-none text-5xl md:text-7xl font-extrabold text-primary focus:ring-0 placeholder:text-surface-container-highest w-full max-w-[320px] text-center" placeholder="0,00" type="number"/>
+</div>
+<div class="h-[2px] w-48 bg-surface-container-highest group-focus-within:bg-secondary group-focus-within:w-64 transition-all duration-500 ease-out mt-2"></div>
+</div>
+</div>
+<!-- Frequency Selector (Asymmetric Layout Style) -->
+<div class="flex justify-center items-center gap-4">
+<button class="px-6 py-3 rounded-full bg-primary text-on-primary font-semibold text-sm shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95">
+                        Mensuel
+                    </button>
+<button class="px-6 py-3 rounded-full bg-surface-container-low text-on-surface-variant font-semibold text-sm hover:bg-surface-container-high transition-all hover:scale-105 active:scale-95">
+                        Hebdomadaire
+                    </button>
+</div>
+</section>
+<!-- Contextual Card / Glassmorphism -->
+<section class="glass-card rounded-2xl p-6 border border-white/20 shadow-2xl shadow-primary/5 max-w-md mx-auto relative">
+<div class="absolute -top-3 -right-3">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold px-2 py-1 rounded-lg uppercase tracking-wider">Astuce Pro</span>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed text-xl">insights</span>
+</div>
+<div>
+<p class="text-on-surface text-sm font-medium leading-relaxed">
+                            Incluez votre salaire net, mais aussi vos revenus passifs ou aides pour une vision à 360°.
+                        </p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Fixed Action Footer -->
+<footer class="fixed bottom-0 left-0 w-full p-6 md:p-10 bg-gradient-to-t from-background via-background to-transparent pointer-events-none">
+<div class="max-w-xl mx-auto flex justify-center pointer-events-auto">
+<button class="group relative w-full md:w-auto min-w-[240px] px-8 py-5 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold text-lg shadow-2xl shadow-primary/30 flex items-center justify-center gap-3 transition-all hover:translate-y-[-4px] active:scale-95 overflow-hidden">
+<span class="relative z-10">Continuer ma quête</span>
+<span class="material-symbols-outlined relative z-10 transition-transform group-hover:translate-x-1">arrow_forward</span>
+<!-- Background ambient glow for button -->
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+</footer>
+<!-- Decorative Background Elements -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 blur-[120px] rounded-full pointer-events-none"></div>
+</body></html>

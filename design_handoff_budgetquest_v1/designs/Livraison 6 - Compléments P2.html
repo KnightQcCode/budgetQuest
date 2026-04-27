@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1500" />
+<title>BudgetQuest — Livraison 6 · Compléments P2</title>
+<link rel="stylesheet" href="shared-budgetquest.css">
+<style>
+  .app-header { display:flex;justify-content:space-between;align-items:center;padding-top:8px; }
+  .app-title { font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--primary);letter-spacing:-0.02em; }
+  .app-title em { font-style:italic;color:var(--secondary);font-weight:500; }
+  .gear { width:34px;height:34px;border-radius:11px;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-size:16px;border:1px solid rgba(17,0,115,0.06); }
+  .scroll { flex:1;overflow:hidden;margin-top:12px;display:flex;flex-direction:column;gap:10px; }
+  .kicker-row { font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute);letter-spacing:0.14em;padding:4px 2px; }
+
+  /* Category detail */
+  .cat-hero {
+    background: linear-gradient(135deg, #ff7b47, #ff4d8f);
+    border-radius: 18px;
+    padding: 20px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-hero.alim { background: linear-gradient(135deg, #ff7b47, #ff4d8f); }
+  .cat-hero::after {
+    content:'';position:absolute;top:-40px;right:-40px;
+    width:140px;height:140px;border-radius:50%;
+    background:#fff;opacity:0.1;
+  }
+  .cat-icon-big {
+    width:52px;height:52px;border-radius:14px;
+    background:rgba(255,255,255,0.2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+  }
+  .cat-amount {
+    font-family:'Fraunces',serif;font-weight:500;font-size:36px;
+    letter-spacing:-0.025em;margin-top:12px;
+  }
+  .cat-amount span {
+    font-size:14px;color:rgba(255,255,255,0.7);font-family:'Inter',sans-serif;font-weight:400;
+  }
+  .cat-bar {
+    height:8px;background:rgba(255,255,255,0.2);
+    border-radius:999px;margin-top:14px;overflow:hidden;
+  }
+  .cat-bar-fill { height:100%;background:#fff;border-radius:999px; }
+  .cat-bar-fill.danger { background:var(--amber); }
+
+  .row {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid rgba(17,0,115,0.05);
+  }
+  .row-head {
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:8px;
+  }
+  .row-title {
+    font-family:'Fraunces',serif;font-weight:600;font-size:14px;color:var(--primary);
+  }
+  .row-meta {
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute);letter-spacing:0.1em;
+  }
+
+  /* Bar chart sparkline */
+  .bars {
+    display:flex;align-items:flex-end;gap:3px;height:54px;padding:0 2px;
+  }
+  .bar {
+    flex:1;background:var(--surface-container);border-radius:3px 3px 0 0;
+    position:relative;
+  }
+  .bar.this { background: linear-gradient(180deg, #ff7b47, #ff4d8f); }
+
+  /* Transaction mini */
+  .tx-mini {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:8px 0;border-bottom:1px solid rgba(17,0,115,0.04);
+    font-size:12px;
+  }
+  .tx-mini:last-child { border-bottom:none; }
+  .tx-mini .name { color:var(--ink);font-weight:500; }
+  .tx-mini .amt { font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--primary); }
+
+  /* Expense detail */
+  .xp-pill {
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--tertiary-fixed);color:var(--tertiary);
+    padding:3px 8px;border-radius:8px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+    letter-spacing:0.08em;
+  }
+  .detail-amount {
+    font-family:'Fraunces',serif;font-weight:500;font-size:52px;
+    color:var(--primary);letter-spacing:-0.03em;
+    text-align:center;margin:20px 0 4px;
+  }
+  .detail-amount span { font-size:26px;color:var(--secondary); }
+  .detail-field {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px;background:var(--surface);
+    border:1px solid rgba(17,0,115,0.05);border-radius:12px;margin-bottom:6px;
+  }
+  .detail-field .label {
+    font-size:9px;font-weight:700;color:var(--ink-mute);
+    letter-spacing:0.12em;text-transform:uppercase;
+  }
+  .detail-field .val {
+    font-size:13px;font-weight:600;color:var(--ink);
+  }
+  .detail-cta-secondary {
+    background:var(--surface);color:var(--danger);
+    padding:12px;border-radius:12px;text-align:center;
+    font-weight:700;font-size:13px;
+    border:1px solid rgba(186,26,26,0.15);
+    margin-top:8px;
+  }
+  .detail-cta-primary {
+    background:var(--primary);color:#fff;
+    padding:13px;border-radius:14px;text-align:center;
+    font-weight:700;font-size:13px;
+    margin-top:6px;
+  }
+
+  /* Settings screen */
+  .settings-section {
+    background:var(--surface);border-radius:14px;
+    border:1px solid rgba(17,0,115,0.05);
+    overflow:hidden;
+  }
+  .settings-row {
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;
+    border-bottom:1px solid rgba(17,0,115,0.04);
+  }
+  .settings-row:last-child { border-bottom:none; }
+  .settings-row .ico {
+    width:32px;height:32px;border-radius:9px;
+    background:var(--surface-container);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    flex-shrink:0;
+  }
+  .settings-row .main { flex:1;min-width:0; }
+  .settings-row .name { font-size:13px;font-weight:600;color:var(--ink); }
+  .settings-row .sub { font-size:10.5px;color:var(--ink-mute);margin-top:1px; }
+  .settings-row .ctrl { color:var(--ink-mute);font-size:16px;font-weight:300; }
+
+  .toggle {
+    width:36px;height:22px;border-radius:999px;
+    background:var(--tertiary-fixed);position:relative;
+  }
+  .toggle::after {
+    content:'';position:absolute;top:2px;right:2px;
+    width:18px;height:18px;border-radius:50%;background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,0.15);
+  }
+  .toggle.off { background:var(--surface-container); }
+  .toggle.off::after { right:auto;left:2px; }
+
+  .settings-title {
+    font-family:'JetBrains Mono',monospace;font-size:9px;
+    color:var(--ink-mute);letter-spacing:0.16em;
+    text-transform:uppercase;
+    padding:12px 4px 6px;font-weight:600;
+  }
+
+  /* Mini lesson */
+  .lesson-screen {
+    background: linear-gradient(160deg, #f4f3ff 0%, #e7eeff 100%);
+    height: 100%;
+    padding: 50px 20px 20px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  .lesson-progress {
+    display:flex;gap:3px;margin-bottom:20px;
+  }
+  .lesson-progress > span {
+    flex:1;height:3px;background:var(--surface-container);border-radius:99px;
+  }
+  .lesson-progress > span.done { background:var(--secondary); }
+  .lesson-progress > span.current { background:var(--primary); }
+
+  .lesson-sage {
+    width:60px;height:60px;border-radius:18px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex;align-items:center;justify-content:center;
+    color:var(--tertiary-fixed);font-family:'Fraunces',serif;font-weight:700;font-size:28px;
+    font-style:italic;
+    margin-bottom:16px;
+  }
+  .lesson-tag {
+    font-family:'JetBrains Mono',monospace;font-size:10px;
+    color:var(--secondary);letter-spacing:0.16em;text-transform:uppercase;
+    font-weight:600;
+  }
+  .lesson-q {
+    font-family:'Fraunces',serif;font-weight:600;font-size:22px;
+    color:var(--primary);letter-spacing:-0.02em;line-height:1.15;margin-top:6px;
+  }
+  .lesson-q em { color:var(--secondary);font-style:italic;font-weight:500; }
+  .lesson-sub {
+    font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.5;
+  }
+  .lesson-options {
+    display:flex;flex-direction:column;gap:8px;margin-top:20px;
+  }
+  .lesson-opt {
+    background:var(--surface);border:1.5px solid rgba(17,0,115,0.08);
+    border-radius:14px;padding:12px 14px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .lesson-opt .letter {
+    width:26px;height:26px;border-radius:8px;
+    background:var(--surface-container);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;
+    flex-shrink:0;
+  }
+  .lesson-opt.correct {
+    background:rgba(111,251,190,0.15);
+    border-color:var(--tertiary-deep);
+  }
+  .lesson-opt.correct .letter { background:var(--tertiary-fixed);color:var(--tertiary); }
+  .lesson-opt .text { font-size:12px;font-weight:600;color:var(--ink);flex:1; }
+  .lesson-opt .check { color:var(--tertiary-deep);font-weight:700;font-size:14px; }
+
+  .lesson-feedback {
+    background: var(--primary);
+    color:#fff;padding:14px;border-radius:14px;margin-top:14px;
+  }
+  .lesson-feedback .ft {
+    font-family:'JetBrains Mono',monospace;font-size:10px;
+    color:var(--tertiary-fixed);letter-spacing:0.14em;
+  }
+  .lesson-feedback .fb {
+    font-family:'Fraunces',serif;font-size:15px;font-weight:600;margin-top:4px;
+  }
+  .lesson-feedback .fp {
+    font-size:11.5px;color:rgba(255,255,255,0.8);margin-top:6px;line-height:1.5;
+  }
+  .lesson-cta {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff;padding:13px;border-radius:14px;text-align:center;
+    font-weight:700;font-size:13px;margin-top:auto;
+  }
+
+  /* Notif screen */
+  .notif-item {
+    display:flex;gap:10px;padding:12px;
+    background:var(--surface);border-radius:14px;
+    border:1px solid rgba(17,0,115,0.05);
+  }
+  .notif-item.unread { border-left:3px solid var(--secondary); }
+  .notif-ico {
+    width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;flex-shrink:0;
+  }
+  .notif-ico.xp { background:var(--tertiary-fixed);color:var(--tertiary); }
+  .notif-ico.alert { background:var(--amber-soft);color:var(--amber); }
+  .notif-ico.quest { background:rgba(131,26,218,0.1);color:var(--secondary); }
+  .notif-ico.friend { background:rgba(17,0,115,0.08);color:var(--primary); }
+  .notif-txt .t {
+    font-size:13px;color:var(--ink);line-height:1.35;
+  }
+  .notif-txt .t b { color:var(--primary);font-weight:700; }
+  .notif-txt .tm {
+    font-family:'JetBrains Mono',monospace;font-size:9px;
+    color:var(--ink-mute);letter-spacing:0.12em;margin-top:4px;
+  }
+
+  /* Budget setup (onboarding step 3 alt) */
+  .budget-cat-row {
+    background:var(--surface);border:1px solid rgba(17,0,115,0.05);
+    border-radius:14px;padding:12px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .budget-cat-row .ico {
+    width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;flex-shrink:0;
+  }
+  .budget-cat-row .name { flex:1;font-size:13px;font-weight:600;color:var(--ink); }
+  .budget-cat-row .val { font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px;color:var(--primary); }
+  .budget-cat-row.over .val { color:var(--amber); }
+  .budget-slider {
+    height:4px;background:var(--surface-container);
+    border-radius:99px;margin-top:8px;position:relative;flex-basis:100%;
+  }
+  .budget-slider-fill {
+    height:100%;background:var(--secondary);border-radius:99px;
+  }
+
+  .tabbar { margin: 10px -20px -16px; }
+</style>
+</head>
+<body>
+<main class="doc">
+
+<header class="doc-head">
+  <div>
+    <div class="doc-head-meta">
+      <span>LIVRAISON 06 / 06</span>
+      <span>COMPLÉMENTS P2</span>
+      <span>5 ÉCRANS</span>
+    </div>
+    <h1>Derniers <em>compléments</em><br/>pour finaliser le P2.</h1>
+    <p class="lead" style="margin-top:24px;">
+      Les écrans manquants pour une V1 complète : détail catégorie,
+      détail transaction, paramètres, mini-leçon (moteur éducatif), notifications.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">01 / Détails & drill-down</span>
+      <h2>Catégorie & transaction</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-2">
+
+    <!-- CATEGORY DETAIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="display:flex;align-items:center;gap:10px;padding-top:6px;">
+              <div class="gear">←</div>
+              <div class="kicker-row" style="padding:0;">QUÊTE</div>
+            </div>
+            <div class="scroll">
+              <div class="cat-hero">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div class="cat-icon-big">🍜</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.7);letter-spacing:0.14em;">80% · JUIN</div>
+                </div>
+                <div style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-top:14px;letter-spacing:-0.02em;">Alimentation</div>
+                <div class="cat-amount">320€ <span>/ 400€</span></div>
+                <div class="cat-bar"><div class="cat-bar-fill" style="width:80%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.75);margin-top:10px;letter-spacing:0.1em;">
+                  <span>80€ RESTANT</span>
+                  <span>8 JOURS</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="row-head">
+                  <div class="row-title">6 derniers mois</div>
+                  <div class="row-meta">MOYENNE 285€</div>
+                </div>
+                <div class="bars">
+                  <div class="bar" style="height:40%;"></div>
+                  <div class="bar" style="height:65%;"></div>
+                  <div class="bar" style="height:55%;"></div>
+                  <div class="bar" style="height:72%;"></div>
+                  <div class="bar" style="height:48%;"></div>
+                  <div class="bar this" style="height:80%;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-mute);margin-top:4px;letter-spacing:0.12em;">
+                  <span>JAN</span><span>FÉV</span><span>MAR</span><span>AVR</span><span>MAI</span><span>JUIN</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="row-head">
+                  <div class="row-title">Transactions du mois</div>
+                  <div class="row-meta">12 · VOIR TOUT</div>
+                </div>
+                <div class="tx-mini">
+                  <span class="name">🛒 Supermarché Casino</span>
+                  <span class="amt">-42,50€</span>
+                </div>
+                <div class="tx-mini">
+                  <span class="name">🍕 Domino's Pizza</span>
+                  <span class="amt">-18,90€</span>
+                </div>
+                <div class="tx-mini">
+                  <span class="name">☕ Café Le Central</span>
+                  <span class="amt">-4,20€</span>
+                </div>
+                <div class="tx-mini">
+                  <span class="name">🍜 Restaurant Sushi Zen</span>
+                  <span class="amt">-28,00€</span>
+                </div>
+              </div>
+
+              <div style="background:var(--amber-soft);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--amber);letter-spacing:0.14em;font-weight:700;">✦ CONSEIL DU SAGE</div>
+                <div style="font-size:12px;color:var(--ink);margin-top:4px;line-height:1.4;">Tu as dépensé <b>35€ en restaurants</b> ce mois. Viser 25€ la semaine prochaine te garderait dans le budget.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">CATÉGORIE · DÉTAIL</span>
+        <h4>Vue focus d'une quête</h4>
+        <p>Hero coloré par catégorie, historique 6 mois pour comparer, conseil contextuel si proche de la limite.</p>
+      </div>
+    </div>
+
+    <!-- EXPENSE DETAIL -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
+              <div class="gear">←</div>
+              <div class="kicker-row" style="padding:0;">TRANSACTION</div>
+              <div class="gear">⋯</div>
+            </div>
+            <div class="scroll">
+              <div style="text-align:center;margin-top:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute);letter-spacing:0.14em;">AUJOURD'HUI · 14H30</div>
+                <div class="detail-amount">- 42<span>,50€</span></div>
+                <div class="xp-pill">◆ +10 XP GAGNÉ</div>
+              </div>
+
+              <div style="margin-top:24px;">
+                <div class="detail-field">
+                  <div class="label">Description</div>
+                  <div class="val">Supermarché Casino</div>
+                </div>
+                <div class="detail-field">
+                  <div class="label">Catégorie</div>
+                  <div class="val" style="display:flex;align-items:center;gap:6px;">
+                    <span style="width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ff7b47,#ff4d8f);display:inline-flex;align-items:center;justify-content:center;font-size:11px;">🍜</span>
+                    Alimentation
+                  </div>
+                </div>
+                <div class="detail-field">
+                  <div class="label">Date</div>
+                  <div class="val">Jeudi 13 juin · 14:30</div>
+                </div>
+                <div class="detail-field">
+                  <div class="label">Mode de paiement</div>
+                  <div class="val">Carte bancaire</div>
+                </div>
+                <div class="detail-field">
+                  <div class="label">Note</div>
+                  <div class="val" style="color:var(--ink-mute);font-weight:400;font-style:italic;">Courses de la semaine</div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface);border-radius:12px;padding:12px;margin-top:14px;border:1px solid rgba(17,0,115,0.05);">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-mute);letter-spacing:0.14em;font-weight:700;">IMPACT</div>
+                <div style="font-size:12px;color:var(--ink);margin-top:4px;line-height:1.4;">
+                  Cette dépense représente <b style="color:var(--primary);">10,6%</b> de ton budget alimentation du mois.
+                </div>
+              </div>
+
+              <div class="detail-cta-primary">Modifier</div>
+              <div class="detail-cta-secondary">Supprimer la transaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">TRANSACTION · DÉTAIL</span>
+        <h4>Drill-down d'une entrée</h4>
+        <p>Montant en hero, champs modifiables, impact chiffré sur le budget catégorie, actions destructives isolées.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">02 / Paramètres & système</span>
+      <h2>Settings · notifications</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-2">
+
+    <!-- SETTINGS -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="display:flex;align-items:center;gap:10px;padding-top:6px;">
+              <div class="gear">←</div>
+              <div class="kicker-row" style="padding:0;">PARAMÈTRES</div>
+            </div>
+            <div class="scroll">
+              <div class="settings-title">Compte</div>
+              <div class="settings-section">
+                <div class="settings-row">
+                  <div class="ico">👤</div>
+                  <div class="main">
+                    <div class="name">Profil & avatar</div>
+                    <div class="sub">Alex Martin · niveau 14</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">🔒</div>
+                  <div class="main">
+                    <div class="name">Sécurité</div>
+                    <div class="sub">Face ID · mot de passe</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">🔗</div>
+                  <div class="main">
+                    <div class="name">Comptes bancaires</div>
+                    <div class="sub">Aucun compte connecté</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+              </div>
+
+              <div class="settings-title">Gamification</div>
+              <div class="settings-section">
+                <div class="settings-row">
+                  <div class="ico" style="background:var(--tertiary-fixed);color:var(--tertiary);">◆</div>
+                  <div class="main">
+                    <div class="name">Mode quête</div>
+                    <div class="sub">Active XP, badges, niveaux</div>
+                  </div>
+                  <div class="toggle"></div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">🔔</div>
+                  <div class="main">
+                    <div class="name">Notifications douces</div>
+                    <div class="sub">Rappels sans culpabiliser</div>
+                  </div>
+                  <div class="toggle"></div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">👥</div>
+                  <div class="main">
+                    <div class="name">Classement amis</div>
+                    <div class="sub">Comparer avec tes amis</div>
+                  </div>
+                  <div class="toggle off"></div>
+                </div>
+              </div>
+
+              <div class="settings-title">Préférences</div>
+              <div class="settings-section">
+                <div class="settings-row">
+                  <div class="ico">💶</div>
+                  <div class="main">
+                    <div class="name">Devise</div>
+                    <div class="sub">Euro (€)</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">🌙</div>
+                  <div class="main">
+                    <div class="name">Apparence</div>
+                    <div class="sub">Auto (système)</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+                <div class="settings-row">
+                  <div class="ico">📥</div>
+                  <div class="main">
+                    <div class="name">Exporter mes données</div>
+                    <div class="sub">CSV · PDF</div>
+                  </div>
+                  <div class="ctrl">›</div>
+                </div>
+              </div>
+
+              <div style="text-align:center;padding:14px 0 6px;">
+                <div style="font-size:11px;color:var(--danger);font-weight:700;">Supprimer mon compte</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-mute);letter-spacing:0.14em;margin-top:10px;">VERSION 1.0.4 · BUILD 42</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">PARAMÈTRES</span>
+        <h4>Settings complets</h4>
+        <p>Groupé par intention : compte, gamification (le différenciant), préférences. Actions destructives isolées en bas.</p>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div class="app-header">
+              <div class="app-title">Activité</div>
+              <div class="gear">⋯</div>
+            </div>
+            <div class="scroll">
+              <div class="kicker-row">AUJOURD'HUI</div>
+
+              <div class="notif-item unread">
+                <div class="notif-ico xp">◆</div>
+                <div class="notif-txt">
+                  <div class="t">Tu as gagné <b>+50 XP</b> pour 7 jours consécutifs de saisie. Continue comme ça !</div>
+                  <div class="tm">IL Y A 2H</div>
+                </div>
+              </div>
+
+              <div class="notif-item unread">
+                <div class="notif-ico alert">⚠</div>
+                <div class="notif-txt">
+                  <div class="t">Tu as atteint <b>80% du budget Alimentation</b>. 80€ restent sur ta quête.</div>
+                  <div class="tm">IL Y A 4H</div>
+                </div>
+              </div>
+
+              <div class="kicker-row" style="margin-top:6px;">HIER</div>
+
+              <div class="notif-item">
+                <div class="notif-ico quest">◇</div>
+                <div class="notif-txt">
+                  <div class="t">Nouvelle quête disponible : <b>Chasseur d'économies</b>. Épargne 50€ cette semaine.</div>
+                  <div class="tm">HIER · 18:24</div>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-ico friend">👥</div>
+                <div class="notif-txt">
+                  <div class="t">Lucas a débloqué le badge <b>Visionnaire</b>. Il est passé devant toi au classement.</div>
+                  <div class="tm">HIER · 14:02</div>
+                </div>
+              </div>
+
+              <div class="kicker-row" style="margin-top:6px;">CETTE SEMAINE</div>
+
+              <div class="notif-item">
+                <div class="notif-ico quest" style="background:var(--tertiary-fixed);color:var(--tertiary);">🛡</div>
+                <div class="notif-txt">
+                  <div class="t">Ton <b>fonds d'urgence est atteint</b> ! 500€ sécurisés. Nouvelle quête à débloquer.</div>
+                  <div class="tm">LUN · 09:31</div>
+                </div>
+              </div>
+
+              <div class="notif-item">
+                <div class="notif-ico xp" style="background:rgba(111,251,190,0.15);color:var(--tertiary-deep);">✦</div>
+                <div class="notif-txt">
+                  <div class="t">Tu as économisé <b>15% de plus</b> qu'en mai. Ton rang d'Économe progresse.</div>
+                  <div class="tm">LUN · 08:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabbar">
+              <div class="tabbar-item"><div class="icon">◨</div>DASH</div>
+              <div class="tabbar-item"><div class="icon">📊</div>STATS</div>
+              <div class="tabbar-item"><div class="icon">◆</div>QUÊTES</div>
+              <div class="tabbar-item active"><div class="icon">👤</div>PROFIL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">NOTIFICATIONS</span>
+        <h4>Flux d'activité</h4>
+        <p>Triées par temporalité. Icônes typées : XP (vert), alerte budget (ambre), quête (violet), social (primary).</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div>
+      <span class="kicker">03 / Moteur éducatif</span>
+      <h2>Mini-leçon interactive</h2>
+    </div>
+  </div>
+
+  <div class="screens-grid cols-2">
+
+    <!-- MINI LESSON QUIZ -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="lesson-screen">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="font-size:20px;color:var(--ink-mute);">×</div>
+              <div class="lesson-progress" style="flex:1;margin-bottom:0;">
+                <span class="done"></span>
+                <span class="done"></span>
+                <span class="current"></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="xp-pill">+25 XP</div>
+            </div>
+
+            <div style="margin-top:22px;">
+              <div class="lesson-sage">S</div>
+              <div class="lesson-tag">✦ MINI-LEÇON 03/05 · LE SAGE</div>
+              <div class="lesson-q">Qu'est-ce que la <em>règle du 50/30/20</em> ?</div>
+              <div class="lesson-sub">Une méthode simple pour répartir tes revenus entre besoins, envies et épargne.</div>
+            </div>
+
+            <div class="lesson-options">
+              <div class="lesson-opt">
+                <div class="letter">A</div>
+                <div class="text">50% loyer, 30% courses, 20% loisirs</div>
+              </div>
+              <div class="lesson-opt correct">
+                <div class="letter">B</div>
+                <div class="text">50% besoins, 30% envies, 20% épargne</div>
+                <div class="check">✓</div>
+              </div>
+              <div class="lesson-opt">
+                <div class="letter">C</div>
+                <div class="text">50% épargne, 30% besoins, 20% envies</div>
+              </div>
+            </div>
+
+            <div class="lesson-feedback">
+              <div class="ft">◆ BIEN JOUÉ</div>
+              <div class="fb">Exactement ! C'est la version « saine ».</div>
+              <div class="fp">Les besoins incluent loyer, charges, courses essentielles. Les envies couvrent les sorties, abonnements. Les 20% d'épargne sont ton <b>levier de liberté</b>.</div>
+            </div>
+
+            <div class="lesson-cta">Continuer →</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">MINI-LEÇON · QUIZ</span>
+        <h4>Apprendre en 2 min</h4>
+        <p>Le Sage pose une question, l'utilisateur répond, feedback immédiat + concept approfondi. XP à la clé pour renforcer.</p>
+      </div>
+    </div>
+
+    <!-- BUDGET SETUP WIZARD -->
+    <div class="screen-wrap">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-status">
+            <span>9:41</span>
+            <span class="iphone-status-right"><span>●●●●</span><span>100%</span></span>
+          </div>
+          <div class="screen-body">
+            <div style="display:flex;align-items:center;gap:10px;padding-top:6px;">
+              <div class="gear">←</div>
+              <div class="kicker-row" style="padding:0;">BUDGET · JUIN</div>
+              <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--secondary);letter-spacing:0.1em;">MODIFIER</div>
+            </div>
+            <div class="scroll">
+              <div style="font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--primary);letter-spacing:-0.02em;line-height:1.15;margin-top:6px;">
+                Répartis tes <em style="color:var(--secondary);font-weight:500;font-style:italic;">2 100€</em>
+              </div>
+              <div style="font-size:12px;color:var(--ink-soft);margin-top:6px;">Ajuste les montants alloués à chaque quête. Ta règle 50/30/20 reste un repère.</div>
+
+              <div style="background:var(--surface);border:1px solid rgba(17,0,115,0.05);border-radius:14px;padding:14px;margin-top:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-mute);letter-spacing:0.14em;font-weight:700;">ALLOUÉ · 1 820€</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tertiary-deep);letter-spacing:0.14em;font-weight:700;">RESTE 280€</div>
+                </div>
+                <div style="height:10px;background:var(--surface-container);border-radius:99px;overflow:hidden;display:flex;">
+                  <div style="flex:40.5;background:#ff4d8f;"></div>
+                  <div style="flex:19;background:#4d9fff;"></div>
+                  <div style="flex:7;background:#9d5cff;"></div>
+                  <div style="flex:20.5;background:var(--tertiary-dim);"></div>
+                  <div style="flex:13;background:var(--surface-container);"></div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:10px;color:var(--ink-mute);">
+                  <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#ff4d8f;"></span>Logement</span>
+                  <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#4d9fff;"></span>Alim.</span>
+                  <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#9d5cff;"></span>Loisirs</span>
+                  <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:var(--tertiary-dim);"></span>Épargne</span>
+                </div>
+              </div>
+
+              <div class="budget-cat-row">
+                <div class="ico" style="background:rgba(255,77,143,0.15);">🏠</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="name">Logement</div>
+                    <div class="val">850€</div>
+                  </div>
+                  <div class="budget-slider"><div class="budget-slider-fill" style="width:70%;background:#ff4d8f;"></div></div>
+                </div>
+              </div>
+
+              <div class="budget-cat-row">
+                <div class="ico" style="background:rgba(77,159,255,0.15);">🍜</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="name">Alimentation</div>
+                    <div class="val">400€</div>
+                  </div>
+                  <div class="budget-slider"><div class="budget-slider-fill" style="width:50%;background:#4d9fff;"></div></div>
+                </div>
+              </div>
+
+              <div class="budget-cat-row over">
+                <div class="ico" style="background:rgba(157,92,255,0.15);">🎮</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="name">Loisirs <span style="font-size:9px;color:var(--amber);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;">· DÉPASSE 30%</span></div>
+                    <div class="val">150€</div>
+                  </div>
+                  <div class="budget-slider"><div class="budget-slider-fill" style="width:32%;background:#9d5cff;"></div></div>
+                </div>
+              </div>
+
+              <div class="budget-cat-row">
+                <div class="ico" style="background:rgba(111,251,190,0.2);">🛡</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="name">Épargne</div>
+                    <div class="val" style="color:var(--tertiary-deep);">420€</div>
+                  </div>
+                  <div class="budget-slider"><div class="budget-slider-fill" style="width:60%;background:var(--tertiary-dim);"></div></div>
+                </div>
+              </div>
+
+              <div class="detail-cta-primary" style="background:linear-gradient(135deg,var(--primary),var(--secondary));">Valider le budget</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-caption">
+        <span class="num">BUDGET · ÉDITION</span>
+        <h4>Répartition par catégorie</h4>
+        <p>Donut en barre horizontale (plus lisible), sliders par catégorie, alerte douce quand la règle 50/30/20 dérive.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</body>
+</html>

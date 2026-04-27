@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1400" />
+<title>BudgetQuest — Typographie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a0b8c;
+    --primary-bright: #3d2bd9;
+    --secondary: #8a2de2;
+    --secondary-soft: #b876ff;
+    --mint: #5eebaf;
+    --mint-deep: #003c27;
+    --amber: #f5a524;
+    --bg: #faf9ff;
+    --surface: #ffffff;
+    --surface-low: #f1eefe;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-mute: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .doc { max-width: 1320px; margin: 0 auto; padding: 72px 56px 120px; }
+  h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; color: var(--primary); }
+  p { line-height: 1.55; color: var(--ink-soft); margin: 0; }
+
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+
+  /* HERO — uses recommended pairing */
+  .hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(26,11,140,0.08);
+    margin-bottom: 72px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    align-items: end;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 76px;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .hero p.lead {
+    font-size: 19px;
+    line-height: 1.55;
+    max-width: 720px;
+    margin-top: 24px;
+  }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 10px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .hero-meta strong { color: var(--ink); font-weight: 600; }
+
+  section { margin-bottom: 96px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 40px; margin-bottom: 40px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-top: 12px;
+  }
+  .section-head h2 em { font-style: italic; color: var(--secondary); font-weight: 500; }
+  .section-head .txt { max-width: 760px; }
+  .section-head .num {
+    font-family: 'Fraunces', serif;
+    font-size: 96px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(26,11,140,0.3);
+    letter-spacing: -0.04em;
+    margin-top: -20px;
+  }
+  .lead { font-size: 17px; line-height: 1.55; color: var(--ink-soft); margin-top: 14px; max-width: 780px; }
+
+  /* === CURRENT PAIRING ANALYSIS === */
+  .current {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 40px 44px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .current .left { display: flex; flex-direction: column; gap: 20px; }
+  .current .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b45309;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .current .tag .dot {
+    width: 8px; height: 8px; border-radius: 99px;
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(245,165,36,0.15);
+  }
+  .current h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .current p { font-size: 15px; }
+  .current .verdict {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--surface-low);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  .current .demo {
+    display: flex; flex-direction: column; gap: 14px;
+    padding-left: 32px;
+    border-left: 1px dashed rgba(26,11,140,0.15);
+  }
+  .current .demo .tag-mini {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .current .demo .d1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .current .demo .d2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .current .demo .d3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .current .demo hr {
+    border: none;
+    border-top: 1px solid rgba(26,11,140,0.08);
+    margin: 4px 0;
+  }
+
+  /* === OPTIONS 3 — TYPE SPECIMENS === */
+  .options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .option {
+    background: white;
+    border-radius: 22px;
+    padding: 32px 30px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .option.recommend {
+    background: linear-gradient(160deg, #ffffff, #fdfaff 80%);
+    box-shadow: 0 32px 64px -24px rgba(138,45,226,0.18), 0 2px 6px rgba(26,11,140,0.04);
+  }
+  .option.recommend::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at top right, rgba(138,45,226,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .option .opt-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(26,11,140,0.08);
+    position: relative;
+  }
+  .option .opt-head .letter {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.85;
+    color: var(--secondary);
+    letter-spacing: -0.04em;
+  }
+  .option .opt-head .meta {
+    text-align: right;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .option .opt-head .meta .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .option.recommend .opt-head .meta .lbl.pick {
+    color: var(--secondary);
+    font-weight: 700;
+  }
+  .option .opt-head .meta .names {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .option .name {
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .option .desc { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+
+  .specimen {
+    padding: 20px 0 4px;
+    display: flex; flex-direction: column; gap: 14px;
+    border-top: 1px dashed rgba(26,11,140,0.12);
+  }
+  .specimen .row {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .specimen .rlbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* Option A — Fraunces + Inter + JetBrains */
+  .A .name { font-family: 'Fraunces', serif; }
+  .A .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+  }
+  .A .ui {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .A .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .A .mono b {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+
+  /* Option B — Instrument Serif + Inter + Space Mono */
+  .B .name { font-family: 'Instrument Serif', serif; font-weight: 400; }
+  .B .display {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+  .B .ui {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .B .mono {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .B .mono b { color: var(--secondary); font-weight: 700; }
+
+  /* Option C — Bricolage Grotesque + Inter + JetBrains */
+  .C .name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
+  .C .display {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--primary);
+    font-variation-settings: "opsz" 96, "wdth" 90;
+  }
+  .C .ui {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .C .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .C .mono b { color: var(--secondary); font-weight: 600; }
+
+  /* Pros / cons */
+  .pros {
+    padding-top: 16px;
+    border-top: 1px dashed rgba(26,11,140,0.12);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .pros li {
+    list-style: none;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .pros li::before {
+    content: '';
+    width: 5px; height: 5px; border-radius: 99px;
+    background: var(--mint);
+    margin-top: 8px; flex-shrink: 0;
+  }
+  .pros li.con::before { background: var(--amber); }
+  .pros { margin: 0; padding-top: 16px; padding-left: 0; }
+  .pros .hd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    list-style: none;
+    margin-bottom: 2px;
+  }
+  .pros .hd::before { display: none; }
+
+  /* === MOCKUPS === */
+  .mockups {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .mock {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .mock .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mock .tag .pill {
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    background: var(--mint);
+    color: var(--mint-deep);
+    font-weight: 600;
+  }
+  .phone {
+    background: var(--bg);
+    border-radius: 26px;
+    padding: 14px 12px;
+    box-shadow:
+      inset 0 0 0 1px rgba(26,11,140,0.08),
+      0 32px 64px -24px rgba(26,11,140,0.16),
+      0 4px 12px rgba(26,11,140,0.04);
+    aspect-ratio: 360/780;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    /* Typo stack applied: Fraunces display + Inter UI + JetBrains Mono data */
+  }
+  .m-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2px 2px 0;
+  }
+  .m-logo {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .m-logo .sp { font-style: italic; color: var(--secondary); }
+  .m-logo .av {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: grid; place-items: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .m-iconbtn {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    background: white;
+    display: grid; place-items: center;
+    color: var(--ink-soft);
+    font-size: 11px;
+  }
+  .m-body {
+    flex: 1;
+    padding: 10px 2px 0;
+    display: flex; flex-direction: column; gap: 8px;
+    overflow: hidden;
+  }
+  .m-tabbar {
+    margin-top: auto;
+    display: flex; justify-content: space-around;
+    padding: 6px 4px 2px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    border: 1px solid rgba(26,11,140,0.06);
+  }
+  .m-tabbar .t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .m-tabbar .t.active { color: var(--primary); font-weight: 700; }
+  .m-tabbar .t .ic { width: 14px; height: 14px; border-radius: 4px; background: currentColor; opacity: 0.7; }
+  .m-tabbar .t.active .ic { opacity: 1; background: var(--secondary); }
+
+  /* Dashboard with new typo */
+  .d-wealth {
+    background: linear-gradient(145deg, #ffffff, #faf9ff);
+    border-radius: 18px;
+    padding: 14px;
+    border: 1px solid rgba(138,45,226,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .d-wealth::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(138,45,226,0.18), transparent 60%);
+  }
+  .d-wealth .row {
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .d-wealth .amount {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 40px;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--primary);
+    margin-top: 6px;
+    position: relative;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .d-wealth .amount .cur {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    opacity: 0.5;
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .d-wealth .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    position: relative;
+    letter-spacing: 0.03em;
+  }
+  .d-wealth .sub .chip {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(94,235,175,0.3);
+    color: var(--mint-deep);
+    font-weight: 700;
+    font-size: 8.5px;
+    margin-right: 4px;
+  }
+  .d-wealth .seg {
+    margin-top: 10px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(26,11,140,0.08);
+    display: flex; gap: 2px; overflow: hidden;
+    position: relative;
+  }
+  .d-wealth .seg span { height: 100%; }
+  .d-wealth .legend {
+    display: flex; justify-content: space-between;
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    position: relative;
+  }
+  .d-wealth .legend span::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px; border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .d-quest {
+    background: linear-gradient(135deg, rgba(138,45,226,0.08), rgba(184,118,255,0.05));
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .d-quest .fb {
+    position: absolute;
+    top: -6px; right: 12px;
+    background: var(--secondary);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    padding: 3px 7px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .d-quest .top { display: flex; align-items: center; gap: 9px; }
+  .d-quest .ic {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--secondary);
+    color: white;
+    display: grid; place-items: center;
+    font-size: 13px;
+  }
+  .d-quest .ttl {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .d-quest .desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .d-quest .rw {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--secondary);
+    letter-spacing: 0.04em;
+  }
+  .progress {
+    height: 3px;
+    background: rgba(26,11,140,0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress .fill { height: 100%; border-radius: 99px; }
+  .progress .fill.mint {
+    background: linear-gradient(90deg, var(--mint), #9bf3c9);
+    box-shadow: 0 0 6px rgba(94,235,175,0.6);
+  }
+  .progress .fill.purple {
+    background: linear-gradient(90deg, var(--primary-bright), var(--secondary));
+  }
+  .progress .fill.amber {
+    background: linear-gradient(90deg, var(--amber), #fcd34d);
+  }
+  .progress-row {
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 3px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--primary);
+    letter-spacing: -0.015em;
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 2px;
+  }
+  .section-title em { font-style: italic; color: var(--secondary); }
+  .section-title .pcs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    color: var(--secondary);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  .d-cats { display: flex; flex-direction: column; gap: 8px; }
+  .d-cat {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+  }
+  .d-cat .ic {
+    width: 26px; height: 26px; border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 11px;
+  }
+  .d-cat .name {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .d-cat .amt {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 10px;
+    text-align: right;
+    color: var(--ink);
+  }
+  .d-cat .amt .tot { color: var(--ink-mute); font-weight: 500; font-size: 8.5px; }
+  .d-cat .pr { height: 3px; background: rgba(26,11,140,0.08); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+
+  /* Expense */
+  .e-toggle {
+    display: flex; gap: 3px; padding: 3px;
+    border-radius: 99px;
+    background: rgba(26,11,140,0.06);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .e-toggle span { padding: 4px 10px; border-radius: 99px; color: var(--ink-mute); }
+  .e-toggle .on { background: var(--primary); color: white; font-weight: 700; }
+  .e-amt {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 46px;
+    letter-spacing: -0.04em;
+    color: var(--primary);
+    text-align: center;
+    line-height: 1;
+    margin: 10px 0 6px;
+    font-variation-settings: "opsz" 144;
+  }
+  .e-amt .cur {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    opacity: 0.45;
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .e-xp {
+    width: fit-content; margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, rgba(94,235,175,0.3), rgba(155,243,201,0.3));
+    color: var(--mint-deep);
+    font-weight: 700;
+  }
+  .e-rail { display: flex; gap: 5px; overflow: hidden; padding: 4px 0; }
+  .e-cat {
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    gap: 3px; align-items: center;
+    padding: 5px 7px;
+    border-radius: 9px;
+    background: white;
+    min-width: 46px;
+  }
+  .e-cat.on { background: linear-gradient(135deg, var(--primary), var(--primary-bright)); color: white; }
+  .e-cat .lb { font-family: 'JetBrains Mono', monospace; font-size: 6.5px; letter-spacing: 0.12em; }
+  .e-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; flex: 1; }
+  .e-key {
+    background: white;
+    border-radius: 9px;
+    display: grid; place-items: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .e-key.op { color: var(--secondary); font-style: italic; }
+  .e-cta {
+    padding: 9px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 6px 16px -4px rgba(138,45,226,0.35);
+  }
+  .e-cta em { font-style: italic; opacity: 0.8; }
+
+  /* Stats */
+  .s-tabs {
+    display: flex; gap: 3px; padding: 3px;
+    border-radius: 99px;
+    background: rgba(26,11,140,0.06);
+  }
+  .s-tabs .t {
+    flex: 1; text-align: center;
+    padding: 5px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    border-radius: 99px;
+  }
+  .s-tabs .t.on { background: white; color: var(--primary); font-weight: 700; }
+  .s-ring-card {
+    background: white;
+    border-radius: 16px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .s-ring {
+    position: relative;
+    width: 82px; height: 82px;
+    border-radius: 99px;
+    background: conic-gradient(
+      var(--secondary) 0 45%,
+      var(--mint) 45% 65%,
+      var(--primary) 65% 80%,
+      rgba(26,11,140,0.1) 80% 100%
+    );
+    display: grid; place-items: center;
+  }
+  .s-ring::before { content: ''; position: absolute; inset: 9px; background: white; border-radius: 99px; }
+  .s-ring .v {
+    position: relative;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--primary);
+    letter-spacing: -0.03em;
+    font-variation-settings: "opsz" 144;
+  }
+  .s-leg { display: flex; flex-direction: column; gap: 4px; }
+  .s-leg .li { display: flex; justify-content: space-between; font-size: 9.5px; }
+  .s-leg .li .g { display: flex; gap: 5px; align-items: center; }
+  .s-leg .li .d { width: 7px; height: 7px; border-radius: 2px; }
+  .s-leg .li .nm { font-family: 'Inter', sans-serif; color: var(--ink); font-weight: 500; }
+  .s-leg .li .pct { color: var(--ink-mute); font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 500; }
+  .s-insight {
+    background: linear-gradient(135deg, var(--mint-deep), #005236);
+    color: white;
+    border-radius: 14px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+    font-size: 9.5px;
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+  }
+  .s-insight::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 60px; height: 60px;
+    border-radius: 99px;
+    background: radial-gradient(circle, rgba(94,235,175,0.35), transparent);
+  }
+  .s-insight .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 3px;
+  }
+  .s-insight strong {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: white;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .s-cta {
+    margin-top: 6px; display: inline-block;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: var(--mint);
+    color: var(--mint-deep);
+    font-weight: 700;
+    font-size: 9px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Quests */
+  .q-hero {
+    background: linear-gradient(145deg, var(--primary), var(--primary-bright) 70%, var(--secondary));
+    border-radius: 18px;
+    padding: 14px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .q-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 80% 25%, rgba(255,255,255,0.4) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 25% 70%, rgba(255,255,255,0.3) 50%, transparent 51%);
+  }
+  .q-hero .lv {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    color: var(--mint);
+    text-transform: uppercase;
+    position: relative;
+  }
+  .q-hero h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    letter-spacing: -0.03em;
+    margin-top: 4px;
+    line-height: 1;
+    position: relative;
+    font-variation-settings: "opsz" 144;
+  }
+  .q-hero h4 span { font-style: normal; display: block; font-weight: 400; }
+  .q-hero .sub {
+    font-size: 9.5px;
+    opacity: 0.8;
+    margin-top: 6px;
+    line-height: 1.4;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+  }
+  .q-hero .bar {
+    margin-top: 8px;
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    position: relative;
+  }
+  .q-hero .bar .b { color: var(--mint); font-weight: 700; }
+
+  .q-item {
+    background: white;
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .q-item .top { display: flex; align-items: center; gap: 8px; }
+  .q-item .ic {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 11px; color: white;
+  }
+  .q-item .ic.p { background: var(--secondary); }
+  .q-item .ic.m { background: var(--mint); color: var(--mint-deep); }
+  .q-item .ic.a { background: var(--amber); color: #78350f; }
+  .q-item .ttl {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .q-item .desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5px;
+    color: var(--ink-soft);
+  }
+  .q-item .rw {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .q-item .rw.p { color: var(--secondary); }
+  .q-item .rw.m { color: var(--mint-deep); }
+  .q-item .rw.a { color: #b45309; }
+
+  .q-badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .q-badge {
+    aspect-ratio: 1;
+    border-radius: 11px;
+    background: white;
+    display: grid; place-items: center;
+    font-size: 14px;
+    color: var(--ink-mute);
+    position: relative;
+  }
+  .q-badge.on {
+    background: linear-gradient(145deg, var(--secondary-soft), var(--mint));
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .q-badge.on::after {
+    content: '';
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 5px; height: 5px;
+    border-radius: 99px;
+    background: var(--mint);
+    box-shadow: 0 0 5px rgba(94,235,175,0.9);
+  }
+
+  /* closing */
+  .closing {
+    margin-top: 100px;
+    padding: 52px 56px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-bright) 65%, var(--secondary));
+    border-radius: 28px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(400px circle at 90% 10%, rgba(94,235,175,0.2), transparent 50%),
+      radial-gradient(300px circle at 10% 90%, rgba(184,118,255,0.3), transparent 50%);
+  }
+  .closing h2 {
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    position: relative;
+    font-variation-settings: "opsz" 144;
+  }
+  .closing h2 em { font-style: italic; color: var(--mint); font-weight: 400; }
+  .closing p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    position: relative;
+    margin-top: 14px;
+    max-width: 540px;
+  }
+  .closing .stack {
+    position: relative;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .closing .st {
+    padding-left: 14px;
+    border-left: 2px solid rgba(94,235,175,0.4);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .closing .st .n {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 28px; font-weight: 500;
+    color: white;
+    letter-spacing: -0.025em;
+  }
+  .closing .st .l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="kicker">BudgetQuest — Typographie · Avril 2026</span>
+      <h1 style="margin-top:20px">
+        Une <em>voix éditoriale</em>,<br>
+        pas une autre app fintech.
+      </h1>
+      <p class="lead">
+        Le duo Jakarta + Inter est correct, mais muet. Pour une app qui raconte
+        quêtes, niveaux et victoires financières, il faut une typo qui sache
+        <em>parler</em>. Voici trois directions, une recommandée.
+      </p>
+    </div>
+    <div class="hero-meta">
+      <span>Pairing actuel · <strong>2 fonts</strong></span>
+      <span>Pairing proposé · <strong>3 rôles</strong></span>
+      <span>Options présentées · <strong>3 directions</strong></span>
+      <span>Mockups repeints · <strong>4 écrans</strong></span>
+    </div>
+  </header>
+
+  <!-- SECTION 1 — CURRENT -->
+  <section>
+    <div class="section-head">
+      <div class="txt">
+        <span class="kicker">01 — Diagnostic</span>
+        <h2>Pourquoi le pairing actuel<br>ne porte <em>rien</em>.</h2>
+        <p class="lead">
+          Jakarta Sans + Inter = deux sans-serif géométriques quasi interchangeables.
+          Techniquement propres, narrativement muets.
+        </p>
+      </div>
+      <div class="num">01</div>
+    </div>
+
+    <div class="current">
+      <div class="left">
+        <div class="tag"><span class="dot"></span>Problème identifié</div>
+        <h3>Deux sans-serifs qui <em style="font-style:italic; color:var(--secondary)">disent la même chose</em>.</h3>
+        <p>Plus Jakarta Sans et Inter appartiennent à la même famille stylistique&nbsp;: géométriques, modernes, neutres. C'est le duo de base du SaaS 2020–2024. Revolut, Linear, Vercel, N26, Cash App&nbsp;: tout le monde l'utilise.</p>
+        <p>Pour BudgetQuest, cela pose deux problèmes concrets&nbsp;:</p>
+        <p><strong>1.</strong> Aucune font ne porte la voix « quête/jeu ». Les titres comme <em>Maître de l'Épargne</em> ou <em>Chasseur d'économies</em> sonnent plats.</p>
+        <p><strong>2.</strong> Aucune font ne distingue visuellement les chiffres financiers du reste. Un solde de 1&nbsp;240&nbsp;€ mérite sa propre dignité.</p>
+        <div class="verdict">
+          VERDICT · LE PAIRING FONCTIONNE, MAIS IL N'EXPRIME NI LE COACH,<br>
+          NI LE JEU, NI LA MATURITÉ ÉDITORIALE DU DS « KINETIC ATELIER ».
+        </div>
+      </div>
+
+      <div class="demo">
+        <span class="tag-mini">SPECIMEN · V1 ACTUEL</span>
+        <div class="d1">1&nbsp;240,50&nbsp;€</div>
+        <hr>
+        <div class="d2">Chasseur d'économies</div>
+        <div class="d3">Épargnez 50 € sur vos repas cette semaine pour gagner +500 XP et un badge Économe Argent.</div>
+        <hr>
+        <div style="display:flex; gap:16px; font-family:'Inter'; font-size:13px; color:var(--ink-soft)">
+          <span>+200 XP</span>
+          <span>5 / 7 jours</span>
+          <span>Niv. 13</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — OPTIONS -->
+  <section>
+    <div class="section-head">
+      <div class="txt">
+        <span class="kicker">02 — Trois directions</span>
+        <h2>Éditorial, élégance ou <em>bricolage</em>.</h2>
+        <p class="lead">
+          Trois pairings possibles, chacun avec un angle distinct. Option A recommandée.
+        </p>
+      </div>
+      <div class="num">02</div>
+    </div>
+
+    <div class="options">
+
+      <!-- OPTION A -->
+      <div class="option A recommend">
+        <div class="opt-head">
+          <div class="letter">A</div>
+          <div class="meta">
+            <span class="lbl pick">★ Recommandée</span>
+            <span class="names">Fraunces / Inter / JetBrains</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="name">L'éditoriale qui raconte.</div>
+          <p class="desc" style="margin-top:10px">
+            Fraunces est un serif variable moderne&nbsp;: en italique, il porte le côté narratif des quêtes&nbsp;; en roman, il donne un solde une vraie prestance éditoriale. Inter reste la voix UI, JetBrains Mono habille les chiffres et les labels.
+          </p>
+        </div>
+
+        <div class="specimen">
+          <div class="row">
+            <span class="rlbl">Display</span>
+            <span class="display">Maître de l'<em style="font-style:italic">Épargne</em></span>
+          </div>
+          <div class="row">
+            <span class="rlbl">UI / Body</span>
+            <span class="ui">Ajouter une dépense dans Alimentation</span>
+          </div>
+          <div class="row">
+            <span class="rlbl">Data</span>
+            <span class="mono"><b>1&nbsp;240,50&nbsp;€</b>&nbsp;&nbsp;·&nbsp;&nbsp;+200 XP&nbsp;&nbsp;·&nbsp;&nbsp;5/7 jours</span>
+          </div>
+        </div>
+
+        <ul class="pros">
+          <li class="hd">Pourquoi ça marche</li>
+          <li>Italique Fraunces = voix quête, sans tomber dans le cartoon.</li>
+          <li>Mono sur les chiffres = alignement parfait et signal « expert ».</li>
+          <li>Inter assure la lisibilité sur les longs blocs de texte.</li>
+          <li class="con">Font variable (Fraunces) = +60 Ko, à prévoir.</li>
+        </ul>
+      </div>
+
+      <!-- OPTION B -->
+      <div class="option B">
+        <div class="opt-head">
+          <div class="letter">B</div>
+          <div class="meta">
+            <span class="lbl">Alternative</span>
+            <span class="names">Instrument / Inter / Space</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="name">L'élégance minimaliste.</div>
+          <p class="desc" style="margin-top:10px">
+            Instrument Serif est plus sobre que Fraunces, avec une italique très haute couture. Space Mono apporte une touche rétro-tech aux chiffres. Pairing très premium, un peu moins « jeu ».
+          </p>
+        </div>
+
+        <div class="specimen">
+          <div class="row">
+            <span class="rlbl">Display</span>
+            <span class="display">Maître de l'<em style="font-style:italic">Épargne</em></span>
+          </div>
+          <div class="row">
+            <span class="rlbl">UI / Body</span>
+            <span class="ui">Ajouter une dépense dans Alimentation</span>
+          </div>
+          <div class="row">
+            <span class="rlbl">Data</span>
+            <span class="mono"><b>1&nbsp;240,50&nbsp;€</b>&nbsp;&nbsp;·&nbsp;&nbsp;+200 XP&nbsp;&nbsp;·&nbsp;&nbsp;5/7 jours</span>
+          </div>
+        </div>
+
+        <ul class="pros">
+          <li class="hd">Pourquoi ça marche</li>
+          <li>Instrument Serif a un italique magnifique, très éditorial.</li>
+          <li>Space Mono est plus expressif que JetBrains (boucles arrondies).</li>
+          <li class="con">Moins de variations de poids que Fraunces.</li>
+          <li class="con">Un peu moins lisible en petite taille (serif fins).</li>
+        </ul>
+      </div>
+
+      <!-- OPTION C -->
+      <div class="option C">
+        <div class="opt-head">
+          <div class="letter">C</div>
+          <div class="meta">
+            <span class="lbl">Alternative</span>
+            <span class="names">Bricolage / Inter / JetBrains</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="name">Le display contemporain.</div>
+          <p class="desc" style="margin-top:10px">
+            Bricolage Grotesque est une sans-serif moderne avec une vraie personnalité (axes variables opsz + wdth). Pas de serif, mais plus de caractère que Jakarta. Direction 100% sans-serif mais non-générique.
+          </p>
+        </div>
+
+        <div class="specimen">
+          <div class="row">
+            <span class="rlbl">Display</span>
+            <span class="display">Maître de l'Épargne</span>
+          </div>
+          <div class="row">
+            <span class="rlbl">UI / Body</span>
+            <span class="ui">Ajouter une dépense dans Alimentation</span>
+          </div>
+          <div class="row">
+            <span class="rlbl">Data</span>
+            <span class="mono"><b>1&nbsp;240,50&nbsp;€</b>&nbsp;&nbsp;·&nbsp;&nbsp;+200 XP&nbsp;&nbsp;·&nbsp;&nbsp;5/7 jours</span>
+          </div>
+        </div>
+
+        <ul class="pros">
+          <li class="hd">Pourquoi ça marche</li>
+          <li>Plus de caractère que Jakarta, même esprit moderne.</li>
+          <li>Reste 100% sans-serif (moins dépaysant pour users).</li>
+          <li>Axes variables permettent condensé/large selon contexte.</li>
+          <li class="con">Moins de « voix narrative » — la gamification reste plate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — MOCKUPS with Option A applied -->
+  <section>
+    <div class="section-head">
+      <div class="txt">
+        <span class="kicker">03 — Option A appliquée</span>
+        <h2>Les 4 écrans avec<br>Fraunces + Inter + <em>Mono</em>.</h2>
+        <p class="lead">
+          Mêmes layouts, palette v2, typo v2. Observe comment les titres de quêtes et les montants prennent vie.
+        </p>
+      </div>
+      <div class="num">03</div>
+    </div>
+
+    <div class="mockups">
+
+      <!-- DASHBOARD -->
+      <div class="mock">
+        <div class="tag"><span class="pill">A</span>Dashboard</div>
+        <div class="phone">
+          <div class="m-header">
+            <div class="m-logo"><div class="av">Bq</div>Budget<span class="sp">Quest</span></div>
+            <div class="m-iconbtn">⚙</div>
+          </div>
+          <div class="m-body">
+            <div class="d-wealth">
+              <div class="row"><span>Solde · Juin</span><span>+12% mois</span></div>
+              <div class="amount">1&nbsp;240<span class="cur">,50€</span></div>
+              <div class="sub"><span class="chip">+345€</span>VS MOIS DERNIER</div>
+              <div class="seg">
+                <span style="width:55%; background:var(--mint)"></span>
+                <span style="width:30%; background:var(--secondary-soft)"></span>
+                <span style="width:15%; background:rgba(26,11,140,0.15)"></span>
+              </div>
+              <div class="legend">
+                <span style="color:var(--mint-deep)"><span style="background:var(--mint)"></span>Épargne 55%</span>
+                <span style="color:var(--secondary)"><span style="background:var(--secondary-soft)"></span>Dépensé 30%</span>
+              </div>
+            </div>
+
+            <div class="d-quest">
+              <div class="fb">QUÊTE · J-2</div>
+              <div class="top">
+                <div class="ic">◈</div>
+                <div style="flex:1; min-width:0">
+                  <div class="ttl">Zéro Fast-Food</div>
+                  <div class="desc">5/7 jours · 28€ économisés</div>
+                </div>
+                <div class="rw">+200</div>
+              </div>
+              <div class="progress"><div class="fill purple" style="width:71%"></div></div>
+            </div>
+
+            <div style="background:white; border-radius:12px; padding:8px 10px;">
+              <div class="progress-row" style="margin:0"><span>XP · NIV 13</span><span>82%</span></div>
+              <div class="progress"><div class="fill mint" style="width:82%"></div></div>
+            </div>
+
+            <div class="section-title">Répartition<span class="pcs">JUIN</span></div>
+
+            <div class="d-cats">
+              <div class="d-cat">
+                <div class="ic" style="background:rgba(138,45,226,0.12); color:var(--secondary)">⌂</div>
+                <div>
+                  <div class="name">Logement</div>
+                  <div class="pr"><div style="width:17%; background:var(--secondary); height:100%"></div></div>
+                </div>
+                <div class="amt">150€<br><span class="tot">/ 850</span></div>
+              </div>
+              <div class="d-cat">
+                <div class="ic" style="background:rgba(245,165,36,0.2); color:#b45309">◍</div>
+                <div>
+                  <div class="name">Nourriture</div>
+                  <div class="pr"><div class="fill amber" style="width:80%; height:100%"></div></div>
+                </div>
+                <div class="amt" style="color:#b45309">320€<br><span class="tot">/ 400</span></div>
+              </div>
+              <div class="d-cat">
+                <div class="ic" style="background:rgba(94,235,175,0.25); color:var(--mint-deep)">◉</div>
+                <div>
+                  <div class="name">Loisirs</div>
+                  <div class="pr"><div class="fill mint" style="width:30%; height:100%"></div></div>
+                </div>
+                <div class="amt">45€<br><span class="tot">/ 150</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="m-tabbar">
+            <div class="t active"><div class="ic"></div>HOME</div>
+            <div class="t"><div class="ic"></div>STATS</div>
+            <div class="t"><div class="ic"></div>QUÊTES</div>
+            <div class="t"><div class="ic"></div>PROFIL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPENSE -->
+      <div class="mock">
+        <div class="tag"><span class="pill">A</span>Ajouter dépense</div>
+        <div class="phone">
+          <div class="m-header">
+            <div style="font-family:'Fraunces'; font-weight:500; font-style:italic; font-size:14px; color:var(--primary); letter-spacing:-0.02em">← Nouvelle dépense</div>
+            <div class="m-iconbtn">⚙</div>
+          </div>
+          <div class="m-body">
+            <div class="e-toggle">
+              <span class="on">DÉPENSE</span>
+              <span>REVENU</span>
+            </div>
+            <div class="e-amt">24<span class="cur">,50€</span></div>
+            <div class="e-xp">⚡ +5 XP</div>
+
+            <div class="e-rail">
+              <div class="e-cat on"><div>◍</div><div class="lb">ALIM.</div></div>
+              <div class="e-cat"><div>→</div><div class="lb">TRANSP.</div></div>
+              <div class="e-cat"><div>□</div><div class="lb">SHOP.</div></div>
+              <div class="e-cat"><div>◈</div><div class="lb">LOISIR</div></div>
+              <div class="e-cat"><div>⌂</div><div class="lb">LOGIS.</div></div>
+            </div>
+
+            <div class="e-grid">
+              <div class="e-key">1</div><div class="e-key">2</div><div class="e-key">3</div>
+              <div class="e-key">4</div><div class="e-key">5</div><div class="e-key">6</div>
+              <div class="e-key">7</div><div class="e-key">8</div><div class="e-key">9</div>
+              <div class="e-key op">,</div><div class="e-key">0</div><div class="e-key op">⌫</div>
+            </div>
+
+            <div class="e-cta"><em>Confirmer</em> · 24,50€</div>
+          </div>
+          <div class="m-tabbar">
+            <div class="t"><div class="ic"></div>HOME</div>
+            <div class="t"><div class="ic"></div>STATS</div>
+            <div class="t"><div class="ic"></div>QUÊTES</div>
+            <div class="t"><div class="ic"></div>PROFIL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="mock">
+        <div class="tag"><span class="pill">A</span>Stats</div>
+        <div class="phone">
+          <div class="m-header">
+            <div style="font-family:'Fraunces'; font-weight:500; font-size:20px; color:var(--primary); letter-spacing:-0.03em">Analyse<em style="font-style:italic"> .</em></div>
+            <div class="m-iconbtn">⚙</div>
+          </div>
+          <div class="m-body">
+            <div class="s-tabs">
+              <div class="t">Semaine</div>
+              <div class="t on">Mois</div>
+              <div class="t">Année</div>
+            </div>
+
+            <div class="s-ring-card">
+              <div class="s-ring"><div class="v">1240€</div></div>
+              <div class="s-leg">
+                <div class="li"><span class="g"><span class="d" style="background:var(--secondary)"></span><span class="nm">Alimentation</span></span><span class="pct">45%</span></div>
+                <div class="li"><span class="g"><span class="d" style="background:var(--mint)"></span><span class="nm">Logement</span></span><span class="pct">20%</span></div>
+                <div class="li"><span class="g"><span class="d" style="background:var(--primary)"></span><span class="nm">Loisirs</span></span><span class="pct">15%</span></div>
+                <div class="li"><span class="g"><span class="d" style="background:rgba(26,11,140,0.15)"></span><span class="nm">Autres</span></span><span class="pct">20%</span></div>
+              </div>
+            </div>
+
+            <div class="s-insight">
+              <div class="k">Insight · Juin</div>
+              <strong>−154€ vs Mai</strong>
+              <div>Loisirs −15%. Place ce surplus dans une quête&nbsp;: <b>+50 XP</b>.</div>
+              <div class="s-cta">Créer la quête →</div>
+            </div>
+
+            <div class="section-title" style="color:var(--ink-mute); font-size:11px">Top catégories</div>
+            <div class="d-cats">
+              <div class="d-cat">
+                <div class="ic" style="background:rgba(245,165,36,0.18); color:#b45309">◍</div>
+                <div>
+                  <div class="name">Alimentation</div>
+                  <div class="pr"><div class="fill amber" style="width:80%; height:100%"></div></div>
+                </div>
+                <div class="amt">496€</div>
+              </div>
+              <div class="d-cat">
+                <div class="ic" style="background:rgba(26,11,140,0.08); color:var(--primary)">⌂</div>
+                <div>
+                  <div class="name">Logement</div>
+                  <div class="pr"><div style="width:55%; background:var(--primary); height:100%"></div></div>
+                </div>
+                <div class="amt">372€</div>
+              </div>
+            </div>
+          </div>
+          <div class="m-tabbar">
+            <div class="t"><div class="ic"></div>HOME</div>
+            <div class="t active"><div class="ic"></div>STATS</div>
+            <div class="t"><div class="ic"></div>QUÊTES</div>
+            <div class="t"><div class="ic"></div>PROFIL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTS -->
+      <div class="mock">
+        <div class="tag"><span class="pill">A</span>Quêtes</div>
+        <div class="phone">
+          <div class="m-header">
+            <div style="font-family:'Fraunces'; font-weight:500; font-size:20px; color:var(--primary); letter-spacing:-0.03em"><em style="font-style:italic">Quêtes</em></div>
+            <div class="m-iconbtn">⚙</div>
+          </div>
+          <div class="m-body">
+            <div class="q-hero">
+              <div class="lv">NIVEAU 12 · MAÎTRE DE L'ÉPARGNE</div>
+              <h4>450 XP<span>jusqu'au coffre</span></h4>
+              <div class="sub">Atteins le niveau 13 pour débloquer le coffre « Visionnaire ».</div>
+              <div class="bar"><span>2 550 XP</span><span class="b">3 000 XP</span></div>
+              <div class="progress" style="margin-top:4px; background:rgba(255,255,255,0.15)"><div class="fill mint" style="width:85%"></div></div>
+            </div>
+
+            <div class="section-title">Quêtes en cours<span class="pcs">3 ACTIVES</span></div>
+
+            <div class="q-item">
+              <div class="top">
+                <div class="ic p">◈</div>
+                <div style="flex:1; min-width:0">
+                  <div class="ttl">Zéro Fast-Food</div>
+                  <div class="desc">5/7 jours · J-2</div>
+                </div>
+                <div class="rw p">+200</div>
+              </div>
+              <div class="progress"><div class="fill purple" style="width:71%"></div></div>
+            </div>
+
+            <div class="q-item">
+              <div class="top">
+                <div class="ic m">◉</div>
+                <div style="flex:1; min-width:0">
+                  <div class="ttl">L'Écureuil Prudent</div>
+                  <div class="desc">20/50€ épargnés</div>
+                </div>
+                <div class="rw m">+150</div>
+              </div>
+              <div class="progress"><div class="fill mint" style="width:40%"></div></div>
+            </div>
+
+            <div class="section-title">Collection<span class="pcs">4 / 12</span></div>
+
+            <div class="q-badges">
+              <div class="q-badge on">★</div>
+              <div class="q-badge on">◆</div>
+              <div class="q-badge on">◉</div>
+              <div class="q-badge on">◈</div>
+              <div class="q-badge">—</div>
+              <div class="q-badge">—</div>
+              <div class="q-badge">—</div>
+              <div class="q-badge">—</div>
+            </div>
+          </div>
+          <div class="m-tabbar">
+            <div class="t"><div class="ic"></div>HOME</div>
+            <div class="t"><div class="ic"></div>STATS</div>
+            <div class="t active"><div class="ic"></div>QUÊTES</div>
+            <div class="t"><div class="ic"></div>PROFIL</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div>
+      <h2>Trois fonts,<br><em>trois voix distinctes.</em></h2>
+      <p>Fraunces raconte, Inter explique, JetBrains comptabilise. Chacune a un rôle strict&nbsp;; l'app gagne une personnalité éditoriale qu'aucun compétiteur n'aura.</p>
+    </div>
+    <div class="stack">
+      <div class="st">
+        <div class="n">Fraunces</div>
+        <div class="l">DISPLAY · NARRATIF</div>
+      </div>
+      <div class="st">
+        <div class="n">Inter</div>
+        <div class="l">UI · WORKHORSE</div>
+      </div>
+      <div class="st">
+        <div class="n">JetBrains Mono</div>
+        <div class="l">DATA · KICKERS</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
